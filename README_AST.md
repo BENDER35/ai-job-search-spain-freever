@@ -1,0 +1,65 @@
+# AI Job Search
+
+[Español](README.md) · [English](README_EN.md) · [Bable/Asturianu](README_AST.md) · [Guía ES](GUIA_DIDACTICA.md) · [Guía EN](GUIA_DIDACTICA_EN.md) · [Guía AST](GUIA_DIDACTICA_AST.md)
+
+> Documentación en castellán, inglés y bable/asturianu.
+
+## Descripción
+
+The job search that runs on your machine.
+
+## Ficheros principales
+
+- `salary_lookup.py`
+- `tests/test_add_portal_command.py`
+- `tests/test_add_template_build_dir.py`
+- `tests/test_apply_host_check.py`
+- `tests/test_apply_page_count.py`
+- `tests/test_apply_records_application.py`
+- `tests/test_changelog_structure.py`
+- `tests/test_check_framework_version.py`
+- `tests/test_check_platform.py`
+- `tests/test_check_upstream_updates.py`
+- `tests/test_company_research_cache.py`
+- `tests/test_convert_salary_excel.py`
+
+
+## Requisitos
+
+- Git y un terminal con Bash (Linux, macOS o WSL).
+- Python 3 o PowerShell, según el script.
+- Permisos d’execución: `chmod +x *.sh`.
+
+## Instalación
+
+```bash
+git clone https://github.com/BENDER35/ai-job-search-spain-freever.git
+cd ai-job-search-spain-freever
+chmod +x *.sh scripts/*.sh 2>/dev/null || true
+```
+
+## Usu
+
+```bash
+/setup          /scrape              /apply <url>
+|                |                     |
+v                v                     v
+Fill in        Search job           Evaluate fit
+your profile   portals              Score & recommend
+Profile        Present matches      Draft CV + Cover Letter
+```
+
+Usa siempres `--help` pa ver les opciones reales.
+
+## Espeyu automáticu
+
+Sincronización bidireccional GitHub ↔ GitLab con GitHub Actions y GitLab CI. Los tokens guárden(se) como secretos (`GITLAB_TOKEN` en GitHub, `GH_TOKEN` en GitLab).
+
+- GitHub: `BENDER35/ai-job-search-spain-freever`
+- GitLab: `BENDER_5000/ai-job-search-spain-freever`
+
+Pa forzar una sincronización manual, executa `scripts/mirror-to-gitlab.sh` o `scripts/mirror-to-github.sh`.
+
+## Llicencia
+
+Mira el ficheru `LICENSE` del repositoriu.
