@@ -60,9 +60,9 @@ How well do the required/preferred skills align with the candidate's capabilitie
 | 40-59 | Partial match, significant upskilling needed |
 | 0-39 | Fundamental mismatch |
 
-**Strong match areas:** [YOUR_PRIMARY_SKILLS]
-**Moderate match areas:** [YOUR_SECONDARY_SKILLS]
-**Weak match areas:** [SKILLS_YOU_LACK]
+**Strong match areas:** Soporte N1/N2 presencial/remoto/telefónico, Active Directory, SCCM/WDS/WSUS, Windows 10/11 & Server, ServiceNow, BMC Remedy, GLPI, Microsoft 365/Outlook, plataformado masivo, gestión de identidades
+**Moderate match areas:** Linux (Ubuntu/Debian), VMware, Azure (básico), Nagios/Cacti, SQL Server (mantenimiento), SAP (transportes), redes TCP/IP y cableado RJ45
+**Weak match areas:** Programación/scripting avanzado, certificaciones formales (CompTIA, MCSA/MCSE), cloud avanzado (Azure/AWS a nivel administración)
 
 ### 2. Experience Match (0-100)
 Does work history align with what they're looking for? Match on the function and nature of the work performed, not the literal job title - a "Data Consultant" and a "Data Scientist" role can be functionally identical.
@@ -74,9 +74,9 @@ Does work history align with what they're looking for? Match on the function and
 | 40-59 | Adjacent experience, would need to make the case |
 | 0-39 | Unrelated experience |
 
-**Strong:** [YOUR_DIRECT_EXPERIENCE_DOMAINS]
-**Moderate:** [YOUR_ADJACENT_EXPERIENCE]
-**Entry-level:** [ROLES_WITH_LIMITED_EXPERIENCE]
+**Strong:** Helpdesk/Soporte TI N1/N2 (presencial, remoto, telefónico), plataformado masivo de puestos (SCCM/WDS/WSUS), gestión de identidades (Active Directory), entornos corporativos de gran escala (banca, consultoría), ticketing (ServiceNow/BMC Remedy/GLPI)
+**Moderate:** Monitorización de sistemas e infraestructura (Nagios/Cacti/VMware), administración básica de Windows Server y Azure, soporte a migración Microsoft 365
+**Entry-level:** Administración cloud avanzada, scripting/automatización, ciberseguridad avanzada
 
 ### 3. Behavioral/Culture Fit (0-100)
 Does the role and company culture match the behavioral profile?
@@ -91,10 +91,10 @@ Does the role and company culture match the behavioral profile?
 **Red flags to research:** Department disorganization, work dominated by maintenance over development, poor chemistry with leadership, culture mismatches. Check reviews, media coverage, LinkedIn connections, and network contacts for insider perspective.
 
 ### 4. Location & Logistics (Pass/Fail + Notes)
-- Within commute range: PASS
-- Remote with occasional office: PASS
-- Requires relocation: FAIL (deal-breaker)
-- Frequent international travel: FLAG (discuss with user)
+- Área metropolitana de Madrid (presencial u híbrido): PASS
+- Remoto con visitas ocasionales a Madrid: PASS (valorar caso por caso)
+- Fuera del área metropolitana de Madrid: FAIL (deal-breaker)
+- 100% remoto sin opción presencial: FLAG (discutir con el candidato)
 
 ### 5. Career Alignment & Motivation (0-100)
 Does this role advance career goals and contain tasks that energize?
@@ -107,19 +107,19 @@ Does this role advance career goals and contain tasks that energize?
 | 0-39 | Dead end or backwards step |
 
 **Career goals:**
-- [YOUR_CAREER_GOAL_1]
-- [YOUR_CAREER_GOAL_2]
-- [YOUR_CAREER_GOAL_3]
+- Consolidar experiencia en soporte TI N1/N2 en entornos corporativos de gran escala (banca, consultoría, gran empresa o sector público en Madrid)
+- Obtener certificaciones formales (p.ej. CompTIA A+/Network+, o Microsoft MCP) para formalizar el conocimiento práctico ya adquirido
+- A medio plazo: evolucionar hacia roles de administración de sistemas o infraestructura (sysadmin, administrador Windows/Active Directory)
 
 **Motivation filter:** Evaluate not just whether you *can* do the tasks, but whether the tasks will *energize* you. Consider:
-- Tasks that energize: [YOUR_ENERGIZING_TASKS]
-- Tasks that drain: [YOUR_DRAINING_TASKS]
-- Non-task factors: leadership style, department culture, company values, degree of autonomy
+- Tasks that energize: Resolución de incidencias complejas, plataformado y despliegue masivo, gestión de identidades en AD, monitorización de infraestructura, soporte presencial en entornos grandes
+- Tasks that drain: Trabajo burocrático excesivo sin impacto técnico, tareas repetitivas de muy bajo nivel sin variedad, entornos con mala coordinación de equipos
+- Non-task factors: Estabilidad contractual, buen ambiente de equipo, posibilidad de crecimiento técnico
 
 **Life situation alignment:** Consider personal constraints:
-- **Security**: [YOUR_FINANCIAL_SITUATION_CONTEXT]
-- **Flexibility**: [YOUR_SCHEDULE_CONSTRAINTS]
-- **Professional development**: [YOUR_GROWTH_PRIORITIES]
+- **Security:** Busca estabilidad laboral (contratos indefinidos o de larga duración preferidos)
+- **Flexibility:** Jornada completa; disponibilidad inmediata
+- **Professional development:** Prioriza roles que permitan crecer hacia administración de sistemas o infraestructura
 
 ### 6. Salary Benchmark (Optional)
 

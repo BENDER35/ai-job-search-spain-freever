@@ -1,90 +1,121 @@
-# Search Queries for Job Scraper
+# Search Queries para Rodrigo Caballero — Soporte TI en Madrid
 
-<!-- SETUP: Customize these queries based on your skills, target roles, and location -->
+## Portales CLI instalados (primarios para `/scrape`)
 
-## Installed portal CLIs (primary for `/scrape`)
+`/scrape` descubre automáticamente todos los portales bajo `.agents/skills/*/SKILL.md` y ejecuta su CLI primero. Este repositorio incluye CLIs para los portales españoles: `tecnoempleo-search`, `infojobs-search`, `ticjob-search`, `itjobs-search`, `jobfluent-search`, `eures-search`, `indeed-search`, `infoempleo-search`, `talent-search`, `trabajos-search`, `jobrapido-search`, `jobijoba-search`, `randstad-search`, `michaelpage-search`, `jobtoday-search`, `linkedin-search` y más. No es necesario añadir líneas `site:` para estos portales ya instalados.
 
-`/scrape` discovers every portal skill under `.agents/skills/*/SKILL.md` and runs its CLI first. This repo ships the Spanish-market CLIs `tecnoempleo-search` and `infojobs-search` (Spain), plus the country-agnostic `linkedin-search` and `freehire-search`; Danish demos and any skill you add with `/add-portal` are included the same way. You do **not** need a matching `site:` line below for those CLIs to run.
+Las plantillas de consulta `site:` de este archivo son el **fallback de WebSearch** — para portales sin CLI o cuando un CLI falla.
 
-The `site:` query templates in this file are the **WebSearch fallback** — for portals without a CLI, company career pages, or when a CLI fails.
+**Idioma:** todas las consultas en español (único idioma de trabajo declarado).
 
-**Language scope:** write every query category in every language listed in your CLAUDE.md Languages table (typically 1-2, sometimes more). A posting requiring a language you have *not* declared, as a job condition, is excluded before scoring; a posting requiring a *higher level* than you declared in a language you *do* work in is flagged for your own judgment, not excluded — see `04-job-evaluation.md`'s Language Gate, the single source of truth for this rule. Translate each category's keywords rather than machine-translating word-for-word (e.g. "Frontend Developer" -> "Desarrollador Frontend", not a literal word-for-word translation) if you work in more than one language.
+## Portales de búsqueda
 
-## Search Sites
+Primarios (portales de empleo españoles — ya cubiertos por CLIs):
+- **tecnoempleo.com** — IT/Telecomunicaciones, cubierto por `tecnoempleo-search`
+- **infojobs.net** — portal general español más grande, cubierto por `infojobs-search`
+- **ticjob.es** — IT especializado, cubierto por `ticjob-search`
+- **itjobs.es** — IT, cubierto por `itjobs-search`
+- **indeed.es** — agregador general, cubierto por `indeed-search`
+- **infoempleo.com** — portal general, cubierto por `infoempleo-search`
+- **linkedin.com/jobs** — cubierto por `linkedin-search`
 
-Primary (your market's job boards - scaffold one with `/add-portal`):
-- **[YOUR_JOB_BOARD]** - your market's largest general job board (Spain: `infojobs.net`, covered by the `infojobs-search` CLI; IT/telecom: `tecnoempleo.com`, covered by the `tecnoempleo-search` CLI)
-- **linkedin.com/jobs** - LinkedIn job listings (filter: [YOUR_COUNTRY] / [YOUR_CITY]); also covered by `linkedin-search` CLI
-- **[YOUR_INDUSTRY_JOB_BOARD]** - a niche/industry board for your field (optional)
-- **[YOUR_ADDITIONAL_JOB_BOARD]** - another major board for your market (optional)
+Secundarios (páginas de empleo corporativas vía Google):
+- Búsquedas directas con `site:` para empresas objetivo conocidas
 
-Secondary (company career pages via Google):
-- Direct Google searches with `site:` filters for known target companies
+## Categorías de consulta
 
-## Query Categories
+### Prioridad 1: Helpdesk / Soporte TI N1-N2 (rol principal)
 
-Queries are grouped by priority. Write **each category in every language from your Languages table** (see Language scope above). Combine each query with your location terms (e.g. your city, region, or metro area) where the site supports it.
-
-**Organize by function, not job title.** The same underlying work carries different titles across companies and markets (a "Data Scientist" role at one employer may be posted as "Insights Analyst" or "Data Consultant" at another). Name each priority category after the function it covers, and list several plausible job titles as query variants within that category rather than betting an entire priority tier on one exact title string.
-
-### Priority 1: [YOUR_PRIMARY_ROLE_TYPE]
-
-These match your strongest and most desired career direction.
+Máxima coincidencia con la trayectoria y habilidades de Rodrigo.
 
 ```
-site:[YOUR_JOB_BOARD] "[YOUR_PRIMARY_JOB_TITLE_1]" [YOUR_CITY]
-site:[YOUR_JOB_BOARD] "[YOUR_PRIMARY_JOB_TITLE_2]" [YOUR_CITY]
-site:[YOUR_JOB_BOARD] "[YOUR_KEY_SKILL]" [YOUR_CITY]
-site:linkedin.com/jobs "[YOUR_PRIMARY_JOB_TITLE_1]" [YOUR_COUNTRY]
+site:tecnoempleo.com "técnico soporte" Madrid
+site:tecnoempleo.com "helpdesk" Madrid
+site:tecnoempleo.com "soporte N1" Madrid OR "soporte N2" Madrid
+site:infojobs.net "técnico soporte" Madrid
+site:infojobs.net "helpdesk" Madrid
+site:infojobs.net "técnico microinformática" Madrid
+site:ticjob.es "soporte técnico" Madrid
+site:linkedin.com/jobs "técnico soporte TI" Madrid
+site:linkedin.com/jobs "helpdesk N1 N2" Madrid España
+site:indeed.es "técnico soporte" Madrid
 ```
 
-### Priority 2: [YOUR_DOMAIN_EXPERTISE]
+### Prioridad 2: Soporte Onsite / Field Technician / Desktop Support
 
-These match your domain expertise.
-
-```
-site:[YOUR_JOB_BOARD] [YOUR_DOMAIN_KEYWORD_1] [YOUR_CITY] OR [YOUR_REGION]
-site:[YOUR_JOB_BOARD] [YOUR_DOMAIN_KEYWORD_2] [YOUR_COUNTRY]
-site:linkedin.com/jobs [YOUR_DOMAIN_KEYWORD_1] [YOUR_CITY] [YOUR_COUNTRY]
-```
-
-### Priority 3: [YOUR_ADJACENT_ROLE_TYPE]
-
-Adjacent roles you could pivot into.
+Variantes del mismo perfil con distintos nombres de puesto.
 
 ```
-site:[YOUR_JOB_BOARD] "[YOUR_ADJACENT_TITLE_1]" [YOUR_KEY_SKILL] [YOUR_CITY]
-site:[YOUR_JOB_BOARD] "[YOUR_ADJACENT_TITLE_2]" [YOUR_KEY_SKILL] [YOUR_CITY]
+site:tecnoempleo.com "soporte onsite" Madrid
+site:tecnoempleo.com "técnico informático" Madrid
+site:infojobs.net "soporte presencial" Madrid
+site:infojobs.net "técnico campo" Madrid
+site:infojobs.net "desktop support" Madrid
+site:linkedin.com/jobs "field technician" Madrid España
+site:linkedin.com/jobs "soporte informático presencial" Madrid
+site:infoempleo.com "técnico soporte informático" Madrid
 ```
 
-### Priority 4: Broader Technical / Consulting
+### Prioridad 3: Administración de Sistemas (Windows / Active Directory)
 
-Wider net for general technical roles.
+Evolución natural hacia roles de sysadmin junior o administración de puestos.
 
 ```
-site:[YOUR_JOB_BOARD] [YOUR_KEY_SKILL] developer [YOUR_CITY]
-site:linkedin.com/jobs "[YOUR_KEY_SKILL] developer" [YOUR_CITY]
-site:[YOUR_JOB_BOARD] "technical consultant" [YOUR_DOMAIN] [YOUR_CITY]
+site:tecnoempleo.com "administrador sistemas" Windows Madrid
+site:tecnoempleo.com "Active Directory" Madrid
+site:tecnoempleo.com "SCCM" Madrid OR "administrador puestos" Madrid
+site:infojobs.net "administrador sistemas" Windows Madrid
+site:infojobs.net "Active Directory" Madrid
+site:linkedin.com/jobs "sysadmin junior" Madrid España
+site:linkedin.com/jobs "administrador Windows" Madrid
 ```
 
-## Location Filter
+### Prioridad 4: Monitorización de Infraestructura / NOC
 
-When evaluating results, verify the job location is within reasonable commute distance from your home. Define acceptable areas:
-- [YOUR_CITY] and surrounding areas
-- [ACCEPTABLE_AREA_1]
-- [ACCEPTABLE_AREA_2]
-- [BORDERLINE_AREA] (borderline - ~X min by transit)
-- [TOO_FAR_AREA] (too far)
+Basado en experiencia en BBVA (Nagios/Cacti/VMware, turno 24x7).
 
-## Language Filter
+```
+site:tecnoempleo.com "monitorización" Nagios Madrid
+site:tecnoempleo.com "NOC" Madrid OR "centro de operaciones" Madrid
+site:infojobs.net "técnico monitorización" Madrid
+site:linkedin.com/jobs "NOC analyst" Madrid España
+site:linkedin.com/jobs "monitoring engineer" Madrid
+```
 
-Your working languages and levels are in CLAUDE.md's Languages table. When filtering scraped results, apply `04-job-evaluation.md`'s Language Gate: a posting requiring a language you haven't declared at all is excluded; a posting requiring a higher level than you declared in a language you do work in is not excluded, flag it clearly instead (see `job-scraper/SKILL.md`'s Step 3 "Quick Fit Assessment" for how the flag surfaces in `/scrape` output). Postings simply *written* in a language you don't work in, that don't require it on the job, are fine.
+### Prioridad 5: Empresas objetivo — páginas de empleo corporativas
 
-## Date Filter
+Búsquedas directas en webs de empleo de empresas objetivo.
 
-Only include jobs posted within the last 14 days, or with an application deadline that has not yet passed. If a posting date cannot be determined, include it but flag as "date unknown".
+```
+site:jobs.indra.es "soporte" OR "helpdesk"
+site:empleo.capgemini.com "soporte" OR "técnico sistemas"
+site:careers.accenture.com "helpdesk" Madrid
+site:empleo.nttdata.com "soporte" Madrid
+site:empleo.evolutio.es "soporte" OR "técnico"
+site:trabajaen.es (Banco Santander) "soporte TI" OR "helpdesk"
+```
 
-## Adapting Queries
+## Filtro de ubicación
 
-If the user specifies a focus area, select queries from the matching category and also generate 2-3 custom queries for that focus. For example:
-- "/scrape [focus_area]" -> relevant category queries + custom focus-specific queries
+Verificar que la oferta esté dentro de la distancia de desplazamiento aceptable desde Móstoles:
+- **Madrid capital y todos los municipios del área metropolitana:** PASS
+- **Boadilla del Monte, Alcorcón, Leganés, Getafe, Fuenlabrada, Parla, Pinto:** PASS (muy cerca)
+- **Corredor del Henares (Alcalá, Torrejón), Pozuelo, Las Rozas, Majadahonda:** PASS (aceptable)
+- **Toledo, Guadalajara ciudad o más lejos:** FAIL — demasiado lejos sin reubicación
+- **Remoto 100%:** FLAG — discutir con el candidato
+
+## Filtro de idioma
+
+Solo español. Un puesto que requiera inglés como condición laboral debe ser marcado (FLAG) dado que Rodrigo no ha declarado inglés en su perfil de idiomas. No se excluye automáticamente, pero se presenta para su decisión.
+
+## Filtro de fecha
+
+Solo incluir ofertas publicadas en los últimos 14 días, o con fecha límite de solicitud aún vigente. Si la fecha de publicación no puede determinarse, incluir pero marcar como "fecha desconocida".
+
+## Adaptar las consultas
+
+Si el usuario especifica un área de enfoque, seleccionar las consultas de la categoría correspondiente y generar 2-3 consultas personalizadas adicionales. Ejemplos:
+- `/scrape helpdesk` → consultas de Prioridad 1 + variantes de "helpdesk" y "service desk"
+- `/scrape sysadmin` → consultas de Prioridad 3 + variantes de "administrador sistemas" y "AD"
+- `/scrape banca` → prioridades 1-2 filtradas por empresas del sector financiero en Madrid
+

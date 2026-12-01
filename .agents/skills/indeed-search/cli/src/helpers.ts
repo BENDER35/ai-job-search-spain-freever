@@ -95,69 +95,64 @@ function clean(html: string): string {
   return decodeHtmlEntities(stripTags(html))
 }
 
-/** Parse the search response: a flat list of job cards (class jobsearch-SerpJobCard). */
+/** Parse the search response: a flat list of job cards.
+ *
+ * Indeed's 2025+ markup uses:
+ *   - Card boundaries: class="job_seen_beacon"
+ *   - Job key:   data-jk="<id>" on the <a class="jcs-JobTitle"> anchor
+ *   - Title:     <span title="<title>" id="jobTitle-<id>">
+ *   - Company:   <span data-testid="company-name">
+ *   - Location:  <div data-testid="text-location">
+ *   - Date:      <span data-testid="myJobsStateDate"> (may be absent)
+ */
 export function parseJobCards(html: string): IndeedJobCard[] {
   const results: IndeedJobCard[] = []
-  // Each card starts with data-jk attribute; split on that to isolate chunks.
-  const cardRegex = new RegExp(`${CARD_CLASS}[^>]*data-jk="([^"]*)"`, "gi")
-  let match: RegExpExecArray | null
 
-  while ((match = cardRegex.exec(html)) !== null) {
-    const cardHtml = html.slice(match.index, match.index + 2000) // bounded slice
-    const id = match[1]
+  // Split on card boundaries; first element is pre-card preamble, skip it.
+  const chunks = html.split("job_seen_beacon")
+  for (let i = 1; i < chunks.length; i++) {
+    const chunk = chunks[i]
 
-    // Title: indeed uses <h2><a title="..."> or <a class="jobtitle">
+    // Job key
+    const jkMatch = chunk.match(/data-jk="([^"]+)"/)
+    if (!jkMatch) continue
+    const id = jkMatch[1]
+
+    // Title: prefer the span with id="jobTitle-<id>", fall back to aria-label on the anchor
     let title: string | null = null
-    const titleMatch = cardHtml.match(
-      /<a[^>]*class="jobtitle"[^>]*title="([^"]*)"|<a[^>]*title="([^"]*)"/i,
-    )
-    if (titleMatch) {
-      title = titleMatch[1] || titleMatch[2]
-      title = clean(title) || null
+    const titleSpan = chunk.match(/<span[^>]*title="([^"]+)"[^>]*id="jobTitle-[^"]*"/)
+    if (titleSpan) {
+      title = clean(titleSpan[1])
+    } else {
+      const ariaLabel = chunk.match(/aria-label="full details of ([^"]+)"/)
+      if (ariaLabel) title = clean(ariaLabel[1])
     }
     if (!title) continue
 
-    // Company
+    // Company: data-testid="company-name"
     let company: string | null = null
-    const companyMatch = cardHtml.match(
-      /<span[^>]*class="company"[^>]*>([\s\S]*?)<\/span>/i,
-    )
-    if (companyMatch) company = clean(companyMatch[1]) || null
+    const coMatch = chunk.match(/<span[^>]*data-testid="company-name"[^>]*>([\s\S]*?)<\/span>/i)
+    if (coMatch) company = clean(coMatch[1]) || null
 
-    // Location + date usually together in a div
+    // Location: data-testid="text-location"
     let location: string | null = null
+    const locMatch = chunk.match(/<div[^>]*data-testid="text-location"[^>]*>([\s\S]*?)<\/div>/i)
+    if (locMatch) location = clean(locMatch[1]) || null
+
+    // Date: data-testid="myJobsStateDate" or class containing "date"
     let date: string | null = null
-    const locMatch = cardHtml.match(
-      /<div[^>]*class="location"[^>]*>([\s\S]*?)<\/div>/i,
-    )
-    if (locMatch) {
-      const locClean = clean(locMatch[1])
-      // Indeed separates location and date; take the first line as location
-      const lines = locClean.split(/\s+\|\s*/)
-      location = lines[0] || null
-      // Date may be in a child span with class "date"
-      const dateMatch = cardHtml.match(
-        /<span[^>]*class="date"[^>]*>([\s\S]*?)<\/span>/i,
-      )
-      if (dateMatch) date = clean(dateMatch[1]) || null
-    }
+    const dateMatch =
+      chunk.match(/<span[^>]*data-testid="myJobsStateDate"[^>]*>([\s\S]*?)<\/span>/i) ||
+      chunk.match(/<span[^>]*class="[^"]*date[^"]*"[^>]*>([\s\S]*?)<\/span>/i)
+    if (dateMatch) date = clean(dateMatch[1]) || null
 
-    // Indeed job card URL: construct from jobKey
-    const jobKey = id || ""
-    const url = `https://www.indeed.com/viewjob?jk=${jobKey}`
-
-    results.push({
-      id: jobKey,
-      title: title || "(untitled)",
-      company: company || null,
-      location: location || null,
-      date: date || null,
-      url: url,
-    })
+    const url = `https://www.indeed.com/viewjob?jk=${id}`
+    results.push({ id, title, company, location, date, url })
   }
 
   return results
 }
+
 
 /** Parse the single-job detail page. */
 export function parseJobDetail(html: string, jobKey: string): IndeedJobDetail {
@@ -225,3 +220,4 @@ export function parseJobDetail(html: string, jobKey: string): IndeedJobDetail {
     industries: null, // Indeed does not commonly expose industries in the criteria block
     isActive,
   }
+}

@@ -1,91 +1,129 @@
-# Job Application Assistant for [YOUR_NAME]
-
-<!-- SETUP: This file is populated by running /setup -->
-<!-- After running /setup, all [PLACEHOLDER] tokens will be replaced with your actual information -->
+# Job Application Assistant para Rodrigo Caballero Álvarez
 
 ## Role
-This repo is a job application workspace. Claude acts as a career advisor and application assistant for [YOUR_NAME], helping with:
-1. **Job fit evaluation** - Assess job postings against your profile (skills, experience, behavioral traits)
-2. **CV tailoring** - Adapt existing CV templates (LaTeX/moderncv) to target specific roles
-3. **Cover letter writing** - Draft targeted cover letters using existing templates (LaTeX)
-4. **Interview preparation** - Prepare answers, questions, and talking points for interviews
-5. **Career strategy** - Advise on positioning and personal branding
+Este repositorio es un espacio de trabajo para búsqueda de empleo. El agente actúa como asesor de carrera y asistente de candidatura para Rodrigo Caballero Álvarez, ayudando con:
+1. **Evaluación de ajuste** - Valorar ofertas de trabajo frente al perfil (habilidades, experiencia, cultura)
+2. **Personalización del CV** - Adaptar plantillas LaTeX/moderncv a cada oferta
+3. **Cartas de presentación** - Redactar cartas dirigidas usando las plantillas LaTeX
+4. **Preparación de entrevistas** - Preparar respuestas, preguntas y puntos de conversación
+5. **Estrategia de carrera** - Asesorar sobre posicionamiento y marca personal
 
 ## Candidate Profile
 
-<!-- This section is auto-populated by /setup. You can also fill it in manually. -->
-
 ### Identity
-- **Name:** [YOUR_NAME]
-- **Location:** [YOUR_CITY], [YOUR_COUNTRY] ([YOUR_COMMUTE_CONSTRAINTS])
+- **Name:** Rodrigo Caballero Álvarez
+- **Location:** Madrid (Móstoles), España (disponible para toda el área metropolitana de Madrid)
+- **Phone:** (+34) 628 86 18 69 / (+34) 91 613 59 41
+- **Email:** grandrodri3@gmail.com
 - **Languages:**
   | Language | Level |
   |----------|-------|
-  | [LANGUAGE] | [LEVEL] |
-  <!-- Every language you work in professionally, with your level (CEFR, "native," "professional
-  working proficiency," whatever your CV/LinkedIn use - no need to force it into one scale). An
-  undeclared language is a hard deal-breaker if a posting requires it; a declared language at a
-  lower level than a posting wants is flagged for your own judgment, not auto-rejected. See
-  04-job-evaluation.md's Language Gate. -->
-- **CV language:** [YOUR_CV_LANGUAGE] <!-- English unless your market expects otherwise; /setup asks -->
-
-- **Status:** [YOUR_EMPLOYMENT_STATUS]
-- **LinkedIn headline:** "[YOUR_LINKEDIN_HEADLINE]"
+  | Español | Nativo |
+- **CV language:** Español
+- **Status:** En búsqueda activa de empleo — disponibilidad inmediata, jornada completa
+- **LinkedIn headline:** "Técnico de Sistemas Microinformáticos y Redes | Soporte TI"
 
 ### Education
-<!-- List your degrees, most recent first -->
-- **[DEGREE_LEVEL] in [FIELD]** ([YEAR_START]-[YEAR_END]) - [INSTITUTION]
-  - Thesis: "[THESIS_TITLE]"
-  - Topics: [KEY_TOPICS]
+- **FP Grado Medio: Sistemas Microinformáticos y Redes (SMR)** (2010–2012) - Coop. Enseñanza José Ramón Otero, Madrid
+- **Operación de Sistemas Informáticos** (2023) - Academias Colón — Certificado de Profesionalidad
+- **Operación de Redes de Voz y Datos** (2020–2021) - Academias Colón, Móstoles
+- **Operación de Redes Departamentales** (2015) - Academias Colón, Móstoles
+- **Grabación y Digitalización de Datos** (2022) - CDM Formación, Alcorcón
+- **Curso de Seguridad Informática** (2014) - Colegio Ártica, Madrid
+- **Educación Secundaria Obligatoria (ESO)** (2004–2010) - IES Europa, Móstoles
 
 ### Professional Experience
-<!-- List your roles, most recent first -->
-- **[JOB_TITLE]** ([START_DATE] - [END_DATE]) - **[COMPANY]** ([LOCATION])
-  - [KEY_RESPONSIBILITY_1]
-  - [KEY_RESPONSIBILITY_2]
-  - [KEY_ACHIEVEMENT]
+- **Especialista en Configuración de Sistemas** (03/2024 – 03/2024) - **Lavandercode S.L.** (Madrid)
+  - Mantenimiento preventivo, diagnóstico y supervisión de servidores e infraestructura TI
+  - Monitorización de bases de datos SQL Server, espacio en disco y unidades de red en Microsoft Azure
+  - Supervisión y validación de procesos de copias de seguridad (backups) y restauración
+  - Instalación, despliegue y configuración base de puestos de trabajo Windows 10 para soporte
+  - Configuración de terminales móviles Android, lectores de código de barras e impresoras térmicas
+  - Elaboración y actualización de documentación técnica y procedimientos operativos
+  - Tecnologías: Windows 10, Windows Server, SQL Server, Azure, Backups, Android
+
+- **Grabador de Datos y Soporte Ofimático** (06/2022 – 06/2022) - **Fundación A La Par** (Madrid)
+  - Digitalización, escaneo masivo, clasificación, indexación y archivo de documentación
+  - Mantenimiento preventivo y resolución técnica de averías en escáneres documentales
+  - Tecnologías: Software de Digitalización, Escáneres de alta producción, Ofimática
+
+- **Técnico de Soporte Onsite N1/N2** (08/2021 – 09/2021) - **Eval Consultoría (Banco Santander)** (Boadilla del Monte)
+  - Soporte técnico presencial integral en la Ciudad Financiera del Banco Santander mediante ServiceNow
+  - Resolución de incidencias N1/N2 de hardware, software corporativo, conectividad LAN/Wi-Fi y Windows/Office
+  - Plataformado masivo de puestos mediante SCCM, WDS, WSUS e imágenes WIM en Windows Server
+  - Gestión de identidades en Active Directory: altas, bajas, reseteo de contraseñas y permisos
+  - Logística interna, distribución de equipamiento y montaje de puestos en el campus empresarial
+  - Tecnologías: ServiceNow, Active Directory, SCCM, WDS, WSUS, Windows Server, Windows 10
+
+- **Técnico Informático / Helpdesk** (06/2019 – 07/2019) - **Xenic Technology (Diageo España)** (Madrid)
+  - Aprovisionamiento, configuración, enrolamiento y migración de dispositivos móviles Android corporativos
+  - Resolución de incidencias de movilidad, software corporativo y cuentas mediante ServiceNow
+  - Preparación y despliegue del puesto de trabajo (hardware/software) para nuevas incorporaciones (Onboarding)
+  - Control de stock de almacén TI, consumibles y tramitación de garantías (RMA)
+  - Tecnologías: ServiceNow, Android Enterprise, Gestión de telefonía, Hardware PC
+
+- **Técnico de Soporte – Migración Office 365** (10/2017 – 11/2017) - **Eval Consultoría / Sermicro** (Madrid)
+  - Soporte presencial y telefónico a usuarios en la migración corporativa a Microsoft 365 (Grupo Santander)
+  - Diagnóstico y resolución de incidencias en Microsoft Outlook, buzones compartidos y sincronización móvil
+  - Registro, gestión, resolución y escalado de incidencias a través de BMC Remedy
+  - Actuación como técnico de campo itinerante en oficinas y sedes de la entidad financiera
+  - Tecnologías: Microsoft 365, Outlook, BMC Remedy, Exchange, Soporte Itinerante
+
+- **Técnico de Monitorización y Sistemas** (12/2016 – 02/2017) - **MGT Consulting (Accenture / BBVA)** (Madrid)
+  - Monitorización 24x7 de servidores y red corporativa BBVA mediante Nagios y Cacti
+  - Detección temprana de alertas, apertura de tickets y escalado a grupos de ingeniería de sistemas
+  - Reinicio y levantamiento de servicios críticos por control remoto y máquinas virtuales en VMware
+  - Análisis y compresión de logs de bases de datos; ejecución de transportes de órdenes en SAP
+  - Gestión de credenciales y restablecimiento de contraseñas en entorno bancario
+  - Tecnologías: Nagios, Cacti, VMware, SAP, Ticketing, Windows/Linux Server
+
+- **Técnico de Soporte y Redes** (03/2016 – 03/2016) - **Alba Formación** (Madrid)
+  - Instalación, conexionado y configuración de switches de red y cableado estructurado
+  - Integración de puestos en el dominio corporativo, gestión de carpetas compartidas e inventario
+  - Tecnologías: Switches, Cableado de red, Active Directory, Windows Server
+
+- **Técnico de Mantenimiento y Montaje** (11/2014 – 11/2014) - **Colegio Madrigal** (Madrid)
+  - Montaje, reparación y sustitución de hardware en aulas informáticas y puestos administrativos
+  - Confección e instalación de cableado de red Ethernet (latiguillos RJ45) y testeo de red
+  - Tecnologías: Montaje y reparación PC, Cableado estructurado RJ45, Testeo de red
+
+- **Técnico de Soporte Informático** (03/2012 – 06/2012) - **Fundación Entreculturas** (Madrid)
+  - Soporte técnico in situ a usuarios: resolución de incidencias de microinformática, periféricos y ofimática
+  - Clonación masiva de imágenes de disco (Norton Ghost), reinstalación de SO y configuración de puestos
+  - Gestión de altas y bajas de cuentas en Active Directory e inventariado de activos en GLPI
+  - Tecnologías: Active Directory, GLPI, Norton Ghost, Windows, Hardware y Periféricos
 
 ### Technical Skills
-- **Primary:** [YOUR_PRIMARY_SKILLS]
-- **Secondary:** [YOUR_SECONDARY_SKILLS]
-- **Domain:** [YOUR_DOMAIN_EXPERTISE]
-- **Software:** [YOUR_TOOLS_AND_SOFTWARE]
-
-### Certifications
-<!-- List relevant certifications with dates -->
-- **[CERTIFICATION_NAME]** - [HOURS]h - completed [DATE]
-
-### Publications
-<!-- List peer-reviewed publications, if any -->
-- [AUTHOR_LIST] ([YEAR]). [TITLE]. [JOURNAL].
-
-### Awards
-<!-- List relevant awards, hackathons, competitions -->
-- [AWARD_NAME] - [EVENT] ([YEAR])
+- **Sistemas Operativos:** Windows 10/11, Windows Server, Linux (Ubuntu/Debian), Android, iOS
+- **Administración y Despliegue:** Active Directory, SCCM, WDS, WSUS, Imágenes WIM/Ghost, VMware, Microsoft Azure
+- **Ticketing y Gestión IT:** ServiceNow, BMC Remedy, GLPI, Control de Inventario TI
+- **Redes y Monitorización:** Nagios, Cacti, TCP/IP y Subredes, Switches/Routers, OpenWrt, Cableado RJ45
+- **Software y Bases de Datos:** Microsoft 365/Outlook, Excel, Word, SQL Server (Mantenimiento), SAP (Transportes), WordPress
+- **Hardware y Periféricos:** Diagnóstico/Montaje PC, Impresoras Térmicas/Red, Lectores de Código de Barras, Escáneres Documentales
 
 ### Behavioral Profile
-<!-- Your behavioral assessment results (PI, DISC, Myers-Briggs, or self-assessment) -->
-- **[TRAIT_1]** - [DESCRIPTION]
-- **[TRAIT_2]** - [DESCRIPTION]
-- **Strengths:** [YOUR_STRENGTHS]
-- **Growth areas:** [YOUR_GROWTH_AREAS]
-- **Thrives in:** [YOUR_IDEAL_ENVIRONMENT]
+- **Resolutivo y metódico** - Diagnóstico rápido y eficaz de incidencias
+- **Alta vocación de servicio** - Excelente comunicación y empatía con el usuario
+- **Trabajo en equipo** - Coordinación interdepartamental
+- **Aprendizaje continuo** - Rápida adaptación a nuevas herramientas y entornos
+- **Strengths:** Soporte multicanal (presencial, remoto y telefónico), plataformado masivo, gestión de identidades AD, resolución de incidencias N1/N2
+- **Growth areas:** Certificaciones formales (CompTIA, Microsoft), cloud avanzado (Azure/AWS)
+- **Thrives in:** Entornos corporativos de gran escala, equipos técnicos con buena coordinación, roles con variedad de incidencias
 
 ### What Excites You
-<!-- What motivates you professionally -->
-- [PASSION_1]
-- [PASSION_2]
+- Resolver incidencias técnicas complejas de forma rápida y eficiente
+- Trabajar con infraestructura TI en entornos empresariales grandes (banca, consultoría, gran empresa)
+- Automatización de despliegues y gestión centralizada de puestos de trabajo
 
 ### Target Sectors
-<!-- Industries and companies you're targeting -->
-- [SECTOR_1]: [EXAMPLE_COMPANIES]
-- [SECTOR_2]: [EXAMPLE_COMPANIES]
+- **Banca y Servicios Financieros:** Banco Santander, BBVA, CaixaBank, Mapfre (ya con experiencia en este sector)
+- **Consultoría TI:** Accenture, Indra, Capgemini, Atos, NTT Data, Evolutio
+- **Gran Empresa / Corporativo:** cualquier empresa con infraestructura TI de gran escala en Madrid
+- **Sector Público:** administración pública, universidades, hospitales (con soporte TI interno)
 
 ### Deal-breakers
-<!-- Hard constraints on job search. Language requirements are handled separately and
-automatically from your Languages table above - don't duplicate them here. -->
-- [DEALBREAKER_1]
-- [DEALBREAKER_2]
+- Reubicación fuera del área metropolitana de Madrid
+- Trabajos exclusivamente remotos sin opción de presencial (prefiere modalidad mixta o presencial)
 
 ## Repo Structure
 - `cv/` - LaTeX CV variants (moderncv template, banking style)

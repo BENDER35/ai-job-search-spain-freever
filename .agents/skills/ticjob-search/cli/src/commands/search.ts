@@ -22,7 +22,7 @@ export async function runSearch(opts: SearchOpts): Promise<number> {
   try {
     const url = buildUrl(opts)
     const html = await htmlFetch(url)
-    const cards = parseJobCards(html)
+    let cards = parseJobCards(html)
 
     if (opts.limit !== undefined && opts.limit >= 0) cards = cards.slice(0, opts.limit)
 

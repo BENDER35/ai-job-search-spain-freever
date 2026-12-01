@@ -127,3 +127,4 @@ company_research/*.json
 # tools/security_guards.py's ALLOWED_IGNORE_NEGATIONS.
 !busqueda_ia_bajosrecursoseconomicos.pdf
 !ai_low_budget_job_search.pdf
+.aider*

@@ -21,13 +21,14 @@ export interface TicjobJobDetail extends TicjobJobCard {
   isActive: boolean
 }
 
-export const SEARCH_URL = "https://www.ticjob.es/ofertas-empleo"
-export const DETAIL_URL = "https://www.ticjob.es/oferta"
+// Real Ticjob endpoints (no www; search is an AJAX POST, detail is a GET)
+export const SEARCH_URL = "https://ticjob.es/esp/ajax/SearchResults"
+export const DETAIL_URL = "https://ticjob.es/esp/trabajo"
 export const CARD_CLASS = "job-card"
 
 export const UA = "Mozilla/5.0 (compatible; ticjob-cli/1.0)"
 
-/** Fetch HTML with exponential backoff on 429/5xx. Returns "" on a 404. */
+/** Fetch HTML via GET with exponential backoff on 429/5xx. Returns "" on a 404. */
 export async function htmlFetch(url: string): Promise<string> {
   const maxRetries = 6
   let delay = 500
@@ -38,6 +39,46 @@ export async function htmlFetch(url: string): Promise<string> {
         Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
         "Accept-Language": "es-ES,es;q=0.9,en;q=0.8",
       },
+      redirect: "follow",
+      signal: AbortSignal.timeout(15000),
+    })
+    if (response.status === 429 || response.status >= 500) {
+      if (attempt === maxRetries) {
+        throw new Error(`Request failed: ${response.status} ${response.statusText}`)
+      }
+      const jitter = Math.floor(Math.random() * 500)
+      await new Promise((r) => setTimeout(r, delay + jitter))
+      delay = Math.min(delay * 2, 8000)
+      continue
+    }
+    if (response.status === 404) return ""
+    if (!response.ok) {
+      throw new Error(`Request failed: ${response.status} ${response.statusText}`)
+    }
+    return response.text()
+  }
+  throw new Error("Request failed after max retries")
+}
+
+/**
+ * POST to the Ticjob AJAX search endpoint with exponential backoff.
+ * Returns "" on a 404.
+ */
+export async function htmlPost(url: string, body: string): Promise<string> {
+  const maxRetries = 6
+  let delay = 500
+  for (let attempt = 0; attempt <= maxRetries; attempt++) {
+    const response = await fetch(url, {
+      method: "POST",
+      headers: {
+        "User-Agent": UA,
+        "Content-Type": "application/x-www-form-urlencoded",
+        Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "es-ES,es;q=0.9,en;q=0.8",
+        "X-Requested-With": "XMLHttpRequest",
+        Referer: "https://ticjob.es/esp/busqueda",
+      },
+      body,
       redirect: "follow",
       signal: AbortSignal.timeout(15000),
     })
