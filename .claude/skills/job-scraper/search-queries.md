@@ -1,121 +1,129 @@
-# Search Queries para Rodrigo Caballero — Soporte TI en Madrid
+# Search Queries for Job Scraper
 
-## Portales CLI instalados (primarios para `/scrape`)
+<!-- SETUP: Customize these queries based on your skills, target roles, and location -->
 
-`/scrape` descubre automáticamente todos los portales bajo `.agents/skills/*/SKILL.md` y ejecuta su CLI primero. Este repositorio incluye CLIs para los portales españoles: `tecnoempleo-search`, `infojobs-search`, `ticjob-search`, `itjobs-search`, `jobfluent-search`, `eures-search`, `indeed-search`, `infoempleo-search`, `talent-search`, `trabajos-search`, `jobrapido-search`, `jobijoba-search`, `randstad-search`, `michaelpage-search`, `jobtoday-search`, `linkedin-search` y más. No es necesario añadir líneas `site:` para estos portales ya instalados.
+## Installed portal CLIs (primary for `/scrape`)
 
-Las plantillas de consulta `site:` de este archivo son el **fallback de WebSearch** — para portales sin CLI o cuando un CLI falla.
+`/scrape` discovers every portal skill under `.agents/skills/*/SKILL.md` and runs its CLI first. None ship with AI Job Search: copy the ones for your market from [community-portals](https://github.com/ai-job-search-dev/community-portals) (e.g. `linkedin-search`, `freehire-search` under `portals/global/`), or build one with `/add-portal`. You do **not** need a matching `site:` line below for those CLIs to run.
 
-**Idioma:** todas las consultas en español (único idioma de trabajo declarado).
+The `site:` query templates in this file are the **WebSearch fallback** — for portals without a CLI, company career pages, or when a CLI fails.
 
-## Portales de búsqueda
+**Language scope:** write every query category in every language listed in your CLAUDE.md Languages table (typically 1-2, sometimes more). A posting requiring a language you have *not* declared, as a job condition, is excluded before scoring; a posting requiring a *higher level* than you declared in a language you *do* work in is flagged for your own judgment, not excluded — see `04-job-evaluation.md`'s Language Gate, the single source of truth for this rule. Translate each category's keywords rather than machine-translating word-for-word (e.g. "Frontend Developer" -> "Desarrollador Frontend", not a literal word-for-word translation) if you work in more than one language.
 
-Primarios (portales de empleo españoles — ya cubiertos por CLIs):
-- **tecnoempleo.com** — IT/Telecomunicaciones, cubierto por `tecnoempleo-search`
-- **infojobs.net** — portal general español más grande, cubierto por `infojobs-search`
-- **ticjob.es** — IT especializado, cubierto por `ticjob-search`
-- **itjobs.es** — IT, cubierto por `itjobs-search`
-- **indeed.es** — agregador general, cubierto por `indeed-search`
-- **infoempleo.com** — portal general, cubierto por `infoempleo-search`
-- **linkedin.com/jobs** — cubierto por `linkedin-search`
+## Search Sites
 
-Secundarios (páginas de empleo corporativas vía Google):
-- Búsquedas directas con `site:` para empresas objetivo conocidas
+Primary (your market's job boards - scaffold one with `/add-portal`):
+- **[YOUR_JOB_BOARD]** - your market's largest general job board
+- **linkedin.com/jobs** - LinkedIn job listings (filter: [YOUR_COUNTRY] / [YOUR_CITY]); also covered by the community `linkedin-search` CLI once installed
+- **[YOUR_INDUSTRY_JOB_BOARD]** - a niche/industry board for your field (optional)
+- **[YOUR_ADDITIONAL_JOB_BOARD]** - another major board for your market (optional)
 
-## Categorías de consulta
+Secondary (company career pages via Google):
+- Direct Google searches with `site:` filters for known target companies
 
-### Prioridad 1: Helpdesk / Soporte TI N1-N2 (rol principal)
+## Query Categories
 
-Máxima coincidencia con la trayectoria y habilidades de Rodrigo.
+Queries are grouped by priority. Write **each category in every language from your Languages table** (see Language scope above). Combine each query with your location terms (e.g. your city, region, or metro area) where the site supports it.
 
-```
-site:tecnoempleo.com "técnico soporte" Madrid
-site:tecnoempleo.com "helpdesk" Madrid
-site:tecnoempleo.com "soporte N1" Madrid OR "soporte N2" Madrid
-site:infojobs.net "técnico soporte" Madrid
-site:infojobs.net "helpdesk" Madrid
-site:infojobs.net "técnico microinformática" Madrid
-site:ticjob.es "soporte técnico" Madrid
-site:linkedin.com/jobs "técnico soporte TI" Madrid
-site:linkedin.com/jobs "helpdesk N1 N2" Madrid España
-site:indeed.es "técnico soporte" Madrid
-```
+Each priority has two kinds of block. **Plain terms** blocks are what the portal CLIs consume: one term per line, one CLI call per term, no `OR`, no `site:` prefix, and no location (the CLI's location flag, or the city in `--query` where that portal's SKILL.md says so, carries it). Quote a multi-word phrase only if the portal's `Query syntax:` line says quoting is honoured. **WebSearch-only** blocks are Google syntax (`site:`, quotes, `OR`) for the fallback path and are never passed to a CLI.
 
-### Prioridad 2: Soporte Onsite / Field Technician / Desktop Support
+**Organize by function, not job title.** The same underlying work carries different titles across companies and markets (a "Data Scientist" role at one employer may be posted as "Insights Analyst" or "Data Consultant" at another). Name each priority category after the function it covers, and list several plausible job titles as query variants within that category rather than betting an entire priority tier on one exact title string.
 
-Variantes del mismo perfil con distintos nombres de puesto.
+### Priority 1: [YOUR_PRIMARY_ROLE_TYPE]
+
+These match your strongest and most desired career direction.
+
+#### Plain terms (portal CLIs)
 
 ```
-site:tecnoempleo.com "soporte onsite" Madrid
-site:tecnoempleo.com "técnico informático" Madrid
-site:infojobs.net "soporte presencial" Madrid
-site:infojobs.net "técnico campo" Madrid
-site:infojobs.net "desktop support" Madrid
-site:linkedin.com/jobs "field technician" Madrid España
-site:linkedin.com/jobs "soporte informático presencial" Madrid
-site:infoempleo.com "técnico soporte informático" Madrid
+[YOUR_PRIMARY_JOB_TITLE_1]
+[YOUR_PRIMARY_JOB_TITLE_2]
+[YOUR_KEY_SKILL]
 ```
 
-### Prioridad 3: Administración de Sistemas (Windows / Active Directory)
-
-Evolución natural hacia roles de sysadmin junior o administración de puestos.
+#### WebSearch-only (`site:` fallback)
 
 ```
-site:tecnoempleo.com "administrador sistemas" Windows Madrid
-site:tecnoempleo.com "Active Directory" Madrid
-site:tecnoempleo.com "SCCM" Madrid OR "administrador puestos" Madrid
-site:infojobs.net "administrador sistemas" Windows Madrid
-site:infojobs.net "Active Directory" Madrid
-site:linkedin.com/jobs "sysadmin junior" Madrid España
-site:linkedin.com/jobs "administrador Windows" Madrid
+site:[YOUR_JOB_BOARD] "[YOUR_PRIMARY_JOB_TITLE_1]" [YOUR_CITY]
+site:[YOUR_JOB_BOARD] "[YOUR_PRIMARY_JOB_TITLE_2]" [YOUR_CITY]
+site:[YOUR_JOB_BOARD] "[YOUR_KEY_SKILL]" [YOUR_CITY]
+site:linkedin.com/jobs "[YOUR_PRIMARY_JOB_TITLE_1]" [YOUR_COUNTRY]
 ```
 
-### Prioridad 4: Monitorización de Infraestructura / NOC
+### Priority 2: [YOUR_DOMAIN_EXPERTISE]
 
-Basado en experiencia en BBVA (Nagios/Cacti/VMware, turno 24x7).
+These match your domain expertise.
 
-```
-site:tecnoempleo.com "monitorización" Nagios Madrid
-site:tecnoempleo.com "NOC" Madrid OR "centro de operaciones" Madrid
-site:infojobs.net "técnico monitorización" Madrid
-site:linkedin.com/jobs "NOC analyst" Madrid España
-site:linkedin.com/jobs "monitoring engineer" Madrid
-```
-
-### Prioridad 5: Empresas objetivo — páginas de empleo corporativas
-
-Búsquedas directas en webs de empleo de empresas objetivo.
+#### Plain terms (portal CLIs)
 
 ```
-site:jobs.indra.es "soporte" OR "helpdesk"
-site:empleo.capgemini.com "soporte" OR "técnico sistemas"
-site:careers.accenture.com "helpdesk" Madrid
-site:empleo.nttdata.com "soporte" Madrid
-site:empleo.evolutio.es "soporte" OR "técnico"
-site:trabajaen.es (Banco Santander) "soporte TI" OR "helpdesk"
+[YOUR_DOMAIN_KEYWORD_1]
+[YOUR_DOMAIN_KEYWORD_2]
 ```
 
-## Filtro de ubicación
+#### WebSearch-only (`site:` fallback)
 
-Verificar que la oferta esté dentro de la distancia de desplazamiento aceptable desde Móstoles:
-- **Madrid capital y todos los municipios del área metropolitana:** PASS
-- **Boadilla del Monte, Alcorcón, Leganés, Getafe, Fuenlabrada, Parla, Pinto:** PASS (muy cerca)
-- **Corredor del Henares (Alcalá, Torrejón), Pozuelo, Las Rozas, Majadahonda:** PASS (aceptable)
-- **Toledo, Guadalajara ciudad o más lejos:** FAIL — demasiado lejos sin reubicación
-- **Remoto 100%:** FLAG — discutir con el candidato
+```
+site:[YOUR_JOB_BOARD] [YOUR_DOMAIN_KEYWORD_1] [YOUR_CITY] OR [YOUR_REGION]
+site:[YOUR_JOB_BOARD] [YOUR_DOMAIN_KEYWORD_2] [YOUR_COUNTRY]
+site:linkedin.com/jobs [YOUR_DOMAIN_KEYWORD_1] [YOUR_CITY] [YOUR_COUNTRY]
+```
 
-## Filtro de idioma
+### Priority 3: [YOUR_ADJACENT_ROLE_TYPE]
 
-Solo español. Un puesto que requiera inglés como condición laboral debe ser marcado (FLAG) dado que Rodrigo no ha declarado inglés en su perfil de idiomas. No se excluye automáticamente, pero se presenta para su decisión.
+Adjacent roles you could pivot into.
 
-## Filtro de fecha
+#### Plain terms (portal CLIs)
 
-Solo incluir ofertas publicadas en los últimos 14 días, o con fecha límite de solicitud aún vigente. Si la fecha de publicación no puede determinarse, incluir pero marcar como "fecha desconocida".
+```
+[YOUR_ADJACENT_TITLE_1]
+[YOUR_ADJACENT_TITLE_2]
+```
 
-## Adaptar las consultas
+#### WebSearch-only (`site:` fallback)
 
-Si el usuario especifica un área de enfoque, seleccionar las consultas de la categoría correspondiente y generar 2-3 consultas personalizadas adicionales. Ejemplos:
-- `/scrape helpdesk` → consultas de Prioridad 1 + variantes de "helpdesk" y "service desk"
-- `/scrape sysadmin` → consultas de Prioridad 3 + variantes de "administrador sistemas" y "AD"
-- `/scrape banca` → prioridades 1-2 filtradas por empresas del sector financiero en Madrid
+```
+site:[YOUR_JOB_BOARD] "[YOUR_ADJACENT_TITLE_1]" [YOUR_KEY_SKILL] [YOUR_CITY]
+site:[YOUR_JOB_BOARD] "[YOUR_ADJACENT_TITLE_2]" [YOUR_KEY_SKILL] [YOUR_CITY]
+```
 
+### Priority 4: Broader Technical / Consulting
+
+Wider net for general technical roles.
+
+#### Plain terms (portal CLIs)
+
+```
+[YOUR_KEY_SKILL] developer
+technical consultant
+```
+
+#### WebSearch-only (`site:` fallback)
+
+```
+site:[YOUR_JOB_BOARD] [YOUR_KEY_SKILL] developer [YOUR_CITY]
+site:linkedin.com/jobs "[YOUR_KEY_SKILL] developer" [YOUR_CITY]
+site:[YOUR_JOB_BOARD] "technical consultant" [YOUR_DOMAIN] [YOUR_CITY]
+```
+
+## Location Filter
+
+When evaluating results, verify the job location is within reasonable commute distance from your home. Define acceptable areas:
+- [YOUR_CITY] and surrounding areas
+- [ACCEPTABLE_AREA_1]
+- [ACCEPTABLE_AREA_2]
+- [BORDERLINE_AREA] (borderline - ~X min by transit)
+- [TOO_FAR_AREA] (too far)
+
+## Language Filter
+
+Your working languages and levels are in CLAUDE.md's Languages table. When filtering scraped results, apply `04-job-evaluation.md`'s Language Gate: a posting requiring a language you haven't declared at all is excluded; a posting requiring a higher level than you declared in a language you do work in is not excluded, flag it clearly instead (see `job-scraper/SKILL.md`'s Step 3 "Quick Fit Assessment" for how the flag surfaces in `/scrape` output). Postings simply *written* in a language you don't work in, that don't require it on the job, are fine.
+
+## Date Filter
+
+Only include jobs posted within the last 14 days, matching `/scrape` Step 1b.3: use a supported recency filter or filter the returned publication dates client-side. A future application deadline does not bypass this discovery window; `/rank` handles deadline expiry and urgency separately after discovery. If a posting date cannot be determined, include it but flag as "date unknown".
+
+## Adapting Queries
+
+If the user specifies a focus area, select queries from the matching category and also generate 2-3 custom queries for that focus. For example:
+- "/scrape [focus_area]" -> relevant category queries + custom focus-specific queries
