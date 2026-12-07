@@ -1,4 +1,9 @@
-<p align="center">
+# Mirror Status
+- GitHub: https://github.com/BENDER35/ai-job-search-spain-freever
+- GitLab: https://gitlab.com/BENDER_5000/ai-job-search-spain-freever
+
+This project is mirrored between GitHub and GitLab for backup and accessibility.
+
   <img src="assets/mascot/pip_flight_loop.gif" alt="Pip, the courier bird" width="200">
 </p>
 
