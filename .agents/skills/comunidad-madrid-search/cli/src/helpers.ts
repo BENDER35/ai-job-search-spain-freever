@@ -78,7 +78,7 @@ export function parseJobCards(html: string): ComunidadMadridJobCard[] {
   const results: ComunidadMadridJobCard[] = []
   // Portal uses <table> with class="ofr" and <a> elements for each offer
   // Each offer has data-id, title, empresa, localidad, fecha
-  const cardRegex = /<tr[^>]*class="ofr"[^>]*>[\s\S]{0,500}<\/tr>/gi
+  const cardRegex = /<tr[^>]*class="ofr"[^>]*>[\s\S]*?<\/tr>/gi
   let match: RegExpExecArray | null
 
   while ((match = cardRegex.exec(html)) !== null) {

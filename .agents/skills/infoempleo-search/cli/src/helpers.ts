@@ -3,54 +3,62 @@
 // We parse both with regex (the markup is shallow and stable; a full DOM parser
 // is unnecessary and node-html-parser has known nesting bugs on Infoempleo cards).
 
-import { fetchWithCache, normalizeError, isRetryable } from "../../../../.claude/shared/cache";
-import { JobSearchError, createHttpError, createNotFoundError } from "../../../../.claude/shared/errors";
-import { SearchOpts, Meta, JobCard, SearchResults } from "../../../../.claude/shared/types";
+export interface InfoempleoJobCard {
+  id: string
+  title: string | null
+  company: string | null
+  location: string | null
+  date: string | null
+  url: string
+}
+
+export interface InfoempleoJobDetail extends InfoempleoJobCard {
+  description: string | null
+  seniority: string | null
+  employmentType: string | null
+  jobFunction: string | null
+  industries: string | null
+  isActive: boolean
+}
 
 /** Main search endpoint for Infoempleo */
 export const SEARCH_URL = "https://www.infoempleo.com/ofertas-trabajo"
 export const DETAIL_URL = "https://www.infoempleo.com/ofertas"
 export const CARD_CLASS = "row infoempleo"
 
- /** User-Agent pattern convention for this repo */
+/** User-Agent pattern convention for this repo */
 export const UA = "Mozilla/5.0 (compatible; infoempleo-cli/1.0)"
 
-/** Fetch HTML with exponential backoff on 429/5xx, con cache inteligente.
- *  Usa ETag/Last-Modified para evitar re-fetchs redundantes.
- *  Returns "" on a 404. Lanza errores normalizados que el caller puede reintentar. */
+/** Fetch HTML with exponential backoff on 429/5xx. Returns "" on a 404. */
 export async function htmlFetch(url: string): Promise<string> {
   const maxRetries = 6
   let delay = 500
-
   for (let attempt = 0; attempt <= maxRetries; attempt++) {
-    try {
-      // fetchWithCache maneja el fetch, cache con ETag/Last-Modified, y errores
-      const html = await fetchWithCache(url);
-
-      // Si el server respondió vacío (404 handled internamente), retornar ""
-      if (!html) {
-        return ""
+    const response = await fetch(url, {
+      headers: {
+        "User-Agent": UA,
+        Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "es-ES,es;q=0.9,en;q=0.8",
+      },
+      redirect: "follow",
+      signal: AbortSignal.timeout(15000),
+    })
+    if (response.status === 429 || response.status >= 500) {
+      if (attempt === maxRetries) {
+        throw new Error(`Request failed: ${response.status} ${response.statusText}`)
       }
-
-      // Si tenemos HTML, retornarlo
-      return html;
-    } catch (error) {
-      const normalized = normalizeError(error, url);
-
-      if (isRetryable(normalized) && attempt < maxRetries) {
-        const jitter = Math.floor(Math.random() * 500);
-        await new Promise((r) => setTimeout(r, delay + jitter));
-        delay = Math.min(delay * 2, 8000);
-        continue;
-      }
-
-      // Lanzar error normalizado - el caller decide qué hacer
-      throw normalized;
+      const jitter = Math.floor(Math.random() * 500)
+      await new Promise((r) => setTimeout(r, delay + jitter))
+      delay = Math.min(delay * 2, 8000)
+      continue
     }
+    if (response.status === 404) return ""
+    if (!response.ok) {
+      throw new Error(`Request failed: ${response.status} ${response.statusText}`)
+    }
+    return response.text()
   }
-
-  // Si agotamos retries, lanzar error de max retries
-  throw createHttpError(0, "Max retries exceeded");
+  throw new Error("Request failed after max retries")
 }
 
 /** Parse the search results page into InfoempleoJobCard[] */
@@ -80,7 +88,7 @@ export function parseJobCards(html: string): InfoempleoJobCard[] {
     if (locMatch) location = locMatch[1] ? locMatch[1].replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&nbsp;/g, " ") || null : null
 
     let date: string | null = null
-    const dateMatch = cardHtml.match(/class="[^"]*date[^"]*"[^>]*>([\s\S]*?)</i>
+    const dateMatch = cardHtml.match(/class="[^"]*date[^"]*"[^>]*>([\s\S]*?)</i)
     if (dateMatch) date = dateMatch[1] ? dateMatch[1].replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&nbsp;/g, " ") || null : null
 
     const url = `https://www.infoempleo.com/ofertas/${id}`
@@ -103,11 +111,11 @@ export function parseJobDetail(html: string, offerId: string): InfoempleoJobDeta
     ?.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'") || "(untitled)"
 
   let company: string | null = null
-  const companyMatch = html.match(/class="[^"]*empresa[^"]*"[^>]*>([\s\S]*?)</i>
+  const companyMatch = html.match(/class="[^"]*empresa[^"]*"[^>]*>([\s\S]*?)</i)
   if (companyMatch) company = companyMatch[1] ? companyMatch[1].replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&nbsp;/g, " ") || null : null
 
   let location: string | null = null
-  const locMatch = html.match(/class="[^"]*ubicacion[^"]*"[^>]*>([\s\S]*?)</i>
+  const locMatch = html.match(/class="[^"]*ubicacion[^"]*"[^>]*>([\s\S]*?)</i)
   if (locMatch) location = locMatch[1] ? locMatch[1].replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&nbsp;/g, " ") || null : null
 
   let description: string | null = null
@@ -138,6 +146,6 @@ export function parseJobDetail(html: string, offerId: string): InfoempleoJobDeta
     employmentType: null,
     jobFunction: null,
     industries: null,
-    isActive: boolean,
+    isActive: true,
   }
 }

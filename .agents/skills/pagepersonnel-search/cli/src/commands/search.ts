@@ -3,6 +3,7 @@ import { htmlFetch, parseJobCards, UA, SEARCH_URL } from "../helpers.js"
 export interface SearchOpts {
   query?: string
   location?: string
+  remote?: string
   jobage: number
   page: number
   limit?: number
@@ -23,6 +24,20 @@ export async function runSearch(opts: SearchOpts): Promise<number> {
     const url = buildUrl(opts)
     const html = await htmlFetch(url)
     let cards = parseJobCards(html)
+
+    if (opts.remote) {
+      const mode = opts.remote.toLowerCase()
+      const terms =
+        mode === "remote"
+          ? ["remoto", "remote", "teletrabajo", "telework"]
+          : mode === "hybrid"
+            ? ["híbrido", "hibrido", "hybrid"]
+            : ["presencial", "onsite", "on-site", "oficina"]
+      cards = cards.filter((c) => {
+        const hay = `${c.title ?? ""} ${c.location ?? ""} ${c.company ?? ""}`.toLowerCase()
+        return terms.some((t) => hay.includes(t))
+      })
+    }
 
     if (opts.limit !== undefined && opts.limit >= 0) cards = cards.slice(0, opts.limit)
 

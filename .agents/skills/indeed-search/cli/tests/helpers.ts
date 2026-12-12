@@ -1,4 +1,4 @@
-import { htmlFetch, parseJobCards, UA } from "../helpers.js"
+import { htmlFetch, parseJobCards, UA, type IndeedJobCard } from "../src/helpers.js"
 
 // A small live-test fetch that respects the repo's rate-limit / retry policy.
 // Used by unit tests to verify parsing without hitting the network excessively.

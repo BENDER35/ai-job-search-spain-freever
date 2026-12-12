@@ -136,7 +136,31 @@ describe("runSearch (mocked fetch)", () => {
   });
 
   test("--jobage filters client-side on the posting date", async () => {
-    mockFetch(twoCards);
+    // Dates relative to today: the fixed October 2026 fixtures fall outside
+    // a 7-day window as soon as the suite runs later than that week.
+    const fmt = (d: Date) =>
+      `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}/${d.getFullYear()}`;
+    const fresh = searchPage([
+      searchCard({
+        hash: "rf-111aaa",
+        path: "backend/rf-111aaa",
+        title: "Backend Engineer",
+        company: "Acme",
+        location: "Madrid",
+        date: fmt(new Date()),
+        category: "Analista",
+      }),
+      searchCard({
+        hash: "rf-222bbb",
+        path: "frontend/rf-222bbb",
+        title: "Frontend Engineer",
+        company: "Beta",
+        location: "Barcelona",
+        date: fmt(new Date(Date.now() - 20 * 86400000)),
+        category: "Analista",
+      }),
+    ], 42);
+    mockFetch(fresh);
     const out = captureStdout();
 
     const code = await runSearch({ ...baseOpts, query: "engineer", jobage: 7 });

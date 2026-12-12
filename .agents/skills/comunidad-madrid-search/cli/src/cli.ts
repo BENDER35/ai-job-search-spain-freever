@@ -7,9 +7,8 @@
 // /AreaPublica/Ofertas/ paths. This CLI sends the honest repo-convention UA
 // "Mozilla/5.0 (compatible; comunidades-cl/1.0)" and keeps volume low.
 
-import { runSearch, resolveLocation, type SearchOpts } from "./commands/search.js"
+import { runSearch, type SearchOpts } from "./commands/search.js"
 import { runDetail, type DetailOpts } from "./commands/detail.js"
-import { provinceNames, workModeFlag } from "./helpers.js"
 
 interface Flags {
   _: string[]
@@ -70,12 +69,13 @@ Options:
 
   if (subcommand === "search") {
     const opts: SearchOpts = {
-      query: flags.query,
-      location: flags.location || undefined,
-      jobage: flags.jobage !== undefined ? Number(flags.jobage) : undefined,
+      query: typeof flags.query === "string" ? flags.query : undefined,
+      location: typeof flags.location === "string" ? flags.location : undefined,
+      remote: typeof flags.remote === "string" ? flags.remote : undefined,
+      jobage: flags.jobage !== undefined ? Number(flags.jobage) : 0,
       page: flags.page !== undefined ? Number(flags.page) : 1,
       limit: flags.limit !== undefined ? Number(flags.limit) : undefined,
-      format: flags.format as "json" | "table" | "plain" || "json",
+      format: (typeof flags.format === "string" ? flags.format : "json") as "json" | "table" | "plain",
     }
 
     const exitCode = await runSearch(opts)
@@ -87,8 +87,8 @@ Options:
       process.exit(1)
     }
     const opts: DetailOpts = {
-      id: flags.id,
-      format: flags.format as "json" | "plain" || "plain",
+      id: typeof flags.id === "string" ? flags.id : "",
+      format: (typeof flags.format === "string" ? flags.format : "plain") as "json" | "plain",
     }
     const exitCode = await runDetail(opts)
     process.exit(exitCode)

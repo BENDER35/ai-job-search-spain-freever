@@ -69,7 +69,7 @@ export function parseJobCards(feed: string): DomestikaJobCard[] {
     const rawId = idMatch ? idMatch[1].trim() : ""
     const id = rawId.replace(/^.*Job\//i, "")
     if (!id) continue
-    const title = titleMatch ? clean(titleMatch[1]) : null
+    let title = titleMatch ? clean(titleMatch[1]) : null
     const published = publishedMatch ? publishedMatch[1].trim() : null
     const date = published ? published.slice(0, 10) : null
     const url = linkMatch ? linkMatch[1].trim() : `https://www.domestika.org/es/jobs/${id}`

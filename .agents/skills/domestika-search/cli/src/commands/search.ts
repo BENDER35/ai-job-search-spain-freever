@@ -3,6 +3,7 @@ import { htmlFetch, parseJobCards, FEED_URL } from "../helpers.js"
 export interface SearchOpts {
   query?: string
   location?: string
+  remote?: boolean
   jobage: number
   limit?: number
   format: "json" | "table" | "plain"
@@ -23,6 +24,15 @@ export async function runSearch(opts: SearchOpts): Promise<number> {
     if (opts.location) {
       const loc = opts.location.toLowerCase()
       cards = cards.filter((c) => (c.location || "").toLowerCase().includes(loc))
+    }
+
+    // remote-only filter (client-side; the feed has no work-mode field)
+    if (opts.remote) {
+      const terms = ["remoto", "remote", "teletrabajo", "telework"]
+      cards = cards.filter((c) => {
+        const hay = `${c.title ?? ""} ${c.location ?? ""} ${c.company ?? ""}`.toLowerCase()
+        return terms.some((t) => hay.includes(t))
+      })
     }
 
     // jobage
