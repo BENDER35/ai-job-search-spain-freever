@@ -68,7 +68,7 @@ The table below summarises the registration requirements. Detailed notes per too
 
 - **Gemini (consumer chat):** [gemini.google.com](https://gemini.google.com/). Free with a Google account. No card.
 - **Google AI Studio:** [aistudio.google.com](https://aistudio.google.com/). Free to prompt in the browser, and it issues a **free API key tier**. The free API tier has been narrowed to Flash-class models; *check current limits — they change*.
-- **Google Antigravity:** [antigravity.google](https://antigravity.google/). Google's agent-first platform — an IDE, a CLI and an agent manager. The **individual tier is genuinely $0** and, at the time of writing, includes unlimited Tab completions and Command requests, with a **weekly cap on autonomous agent runs**. Model list has included Gemini 3.x Flash/Pro, Claude Sonnet/Opus and gpt-oss-120b. *Verify current availability and limits.*
+- **Google Antigravity:** [antigravity.google](https://antigravity.google/). Google's agent-first platform — an IDE, a CLI and an agent manager. The **individual tier is genuinely $0** and, at the time of writing, includes unlimited Tab completions and Command requests, with a **weekly cap on autonomous agent runs**. Since late 2026 it serves **Google's Gemini models only** (the Gemini 4 family); Google **removed the Claude models** it used to offer. If you want Claude, GPT or any other provider, use **opencode** with your own key or a local model — the same workflow in this repository works unchanged. *Verify current availability and limits.*
 - **Important:** On **18 June 2026**, Google retired **Gemini CLI** and the Gemini Code Assist IDE extensions for free, Pro and Ultra individual users, replacing them with the **Antigravity CLI**. Enterprise Code Assist licences and API-key authentication were unaffected. So if a tutorial tells you to install the Gemini CLI for a free account, that path is dead — use Antigravity CLI instead.
 - **Antigravity CLI install:** macOS/Linux `curl -fsSL https://antigravity.google/cli/install.sh | bash`; Windows PowerShell `irm https://antigravity.google/cli/install.ps1 | iex`; Windows CMD `curl -fsSL https://antigravity.google/cli/install.cmd -o install.cmd && install.cmd && del install.cmd`. It auto-imports Gemini CLI skills, MCP servers and `gemini.md` memory.
 
@@ -455,7 +455,7 @@ Antigravity (section 2.1) is currently the most generous free agentic tier for d
 | **Windsurf** | IDE | ~25 actions/month free | Occasional agentic edits | Your usage is light |
 | **GitHub Copilot** | IDE extension | 2,000 completions + 50 chats/month | Autocomplete while editing LaTeX | You are a student/OSS contributor already |
 
-**Simple rule:** if you want the least friction and the most capability for free, **start with Antigravity**. If you want to run mostly offline or on an old machine, pair a thin terminal agent (**opencode** or **Aider**) with a **local Ollama model**, and keep a free cloud tier for the hard steps.
+**Simple rule:** if you want the least friction and the most capability for free, **start with Antigravity** (Gemini models). If you want to **choose the model** — Claude, GPT, Gemini, a local one — use **opencode**: it is the runtime that does not tie you to a provider. If you want to run mostly offline or on an old machine, pair a thin terminal agent (**opencode** or **Aider**) with a **local Ollama model**, and keep a free cloud tier for the hard steps.
 
 ## 9. Finding work with AI when money is very tight
 

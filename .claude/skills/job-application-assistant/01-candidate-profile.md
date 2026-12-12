@@ -99,6 +99,10 @@ Madrid
 - Clonación masiva de imágenes (Norton Ghost), reinstalación de SO y configuración de puestos
 - Gestión de altas/bajas en Active Directory e inventariado en GLPI
 
+## Independent Projects
+
+<!-- Sin proyectos independientes registrados; /setup los añade aquí con su stack y resultado medible. -->
+
 ## Technical Skills
 
 ### Sistemas Operativos
@@ -118,6 +122,14 @@ Madrid
 
 ### Hardware y Periféricos
 - Diagnóstico/Montaje PC, Impresoras Térmicas/Red, Lectores de Código de Barras, Escáneres Documentales
+
+## Publications
+
+<!-- Sin publicaciones registradas. -->
+
+## Awards
+
+<!-- Sin premios registrados. -->
 
 ## References
 Disponibles a petición.

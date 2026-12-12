@@ -20,9 +20,9 @@ Necesitarás una clave de API de Anthropic o una suscripción Claude Pro/Team. C
 
 Todo lo que el framework necesita de verdad es Markdown plano: tus archivos de perfil, las especificaciones de los flujos de trabajo en `.claude/commands/` y `.claude/skills/`, y las skills de portales en `.agents/skills/`. Nada de esto está atado a un proveedor, así que puedes manejarlo con **cualquier** agente de IA capaz de leer archivos de una carpeta y ejecutar comandos de shell dentro de ella. Instala uno, abre este repositorio como espacio de trabajo y ya está: no hay ningún plugin que compilar.
 
-Si buscas empleo desde España con poco presupuesto, prioriza un entorno con plan gratuito: **Google Antigravity** (interfaz gráfica, plan gratuito, sin clave de API) o **Gemini CLI** (terminal, plan gratuito generoso). El recorrido completo con Antigravity está en la sección 9.
+Si buscas empleo desde España con poco presupuesto, prioriza un entorno con plan gratuito: **Google Antigravity** (interfaz gráfica, plan gratuito, sin clave de API, modelos Gemini) o **opencode** (terminal, código abierto, cualquier modelo: Claude, GPT, Gemini, local…). El recorrido completo con Antigravity está en la sección 9.
 
-> **Una precisión sobre los comandos con barra.** `/setup`, `/apply`, `/rank`, `/interview` y el resto son **archivos de comando de Claude Code**: viven en `.claude/commands/<nombre>.md` y solo Claude Code los convierte en comandos `/barra` literales. (El scraping es una *skill*, no un comando: su especificación está en `.claude/skills/job-scraper/SKILL.md`, así que no existe `.claude/commands/scrape.md`.) En cualquier otro entorno obtienes el mismo comportamiento pidiéndole al agente, en lenguaje natural, que **siga la especificación de ese archivo**; por ejemplo, «sigue `.claude/commands/setup.md`». El archivo Markdown *es* la especificación; no hay que reescribir nada.
+> **Una precisión sobre los comandos con barra.** `/setup`, `/apply`, `/rank`, `/interview` y el resto son **archivos de comando de Claude Code**: viven en `.claude/commands/<nombre>.md` y Claude Code los convierte en comandos `/barra` literales. opencode no lee ese directorio, así que el repositorio incluye **punteros finos** en `.opencode/commands/<nombre>.md` (y `/scrape` y `/upskill` apuntan a sus skills): obtienes los mismos `/barra` nativos sin duplicar ninguna especificación. (El scraping es una *skill*, no un comando: su especificación está en `.claude/skills/job-scraper/SKILL.md`, así que no existe `.claude/commands/scrape.md`.) En cualquier otro entorno obtienes el mismo comportamiento pidiéndole al agente, en lenguaje natural, que **siga la especificación de ese archivo**; por ejemplo, «sigue `.claude/commands/setup.md`». El archivo Markdown *es* la especificación; no hay que reescribir nada.
 
 #### Google Antigravity — plan gratuito
 
@@ -39,11 +39,12 @@ El IDE agéntico de Google: una interfaz gráfica que manejas conversando, grati
     curl -fsSL https://antigravity.google/cli/install.cmd -o install.cmd && install.cmd && del install.cmd
     ```
 - **Coste:** plan gratuito.
+- **Modelos:** solo los **Gemini de Google**. Google retiró los modelos Claude que Antigravity ofrecía antes; si quieres Claude u otro proveedor, usa **opencode** (abajo), que trabaja con las mismas especificaciones.
 - **Cómo usar este repositorio:** abre la carpeta del repositorio como espacio de trabajo y pídele al agente que siga el archivo del flujo de trabajo (por ejemplo, *«lee `.claude/commands/setup.md` y ejecútalo»*). Los pasos completos están en la sección 9.
 
 #### Claude Code — de pago (suscripción Pro/Max o créditos de la API)
 
-El entorno de referencia, y el único donde los comandos con barra funcionan tal cual. La instalación está más arriba; necesita Node.js 18+ y una suscripción Claude Pro/Max o créditos de la API de Anthropic. De pago, pero la experiencia más pulida. Lee `CLAUDE.md` y todo lo que hay bajo `.claude/`.
+El entorno de referencia. Claude Code convierte `.claude/commands/` en comandos con barra tal cual; opencode los replica con los punteros de `.opencode/commands/`. Necesita Node.js 18+ y una suscripción Claude Pro/Max o créditos de la API de Anthropic. De pago, pero la experiencia más pulida. Lee `CLAUDE.md` y todo lo que hay bajo `.claude/`.
 
 #### OpenAI Codex CLI — plan gratuito con una cuenta de ChatGPT, o créditos de la API
 
@@ -55,15 +56,13 @@ npm i -g @openai/codex
 
 Funciona en Windows, macOS y Linux (Node.js 18+). El uso gratuito está incluido con un plan de pago de ChatGPT (con una cuota menor en el plan gratuito); también puedes pagar por token con una clave de la API de OpenAI. Ejecuta `codex` en la raíz del repositorio y pídele que siga `.claude/commands/setup.md`.
 
-#### Gemini CLI — plan gratuito generoso
+#### Gemini CLI — retirado (18 de junio de 2026)
 
-El agente de terminal de código abierto de Google y el equivalente gratuito más cercano a Claude Code. Lee `GEMINI.md` por defecto y también respeta `AGENTS.md`.
+Google retiró Gemini CLI y las extensiones Gemini Code Assist para cuentas individuales, y trasladó a ese público a **Antigravity CLI** (compatible con las construcciones de Gemini CLI). Si conservas una instalación antigua, sigue leyendo `GEMINI.md` y respetando `AGENTS.md`; para una instalación nueva usa **Antigravity** (arriba). Este repositorio mantiene `GEMINI.md` como puntero porque Antigravity también lo lee.
 
 ```bash
-npm i -g @google/gemini-cli
+npm i -g @google/gemini-cli   # solo instalaciones antiguas
 ```
-
-Funciona en los tres SO (Node.js 18+). Gratis con una cuenta personal de Google (en el momento de escribir esto, unas 60 solicitudes/minuto y 1.000/día). Como este repositorio incluye `AGENTS.md` y no un `GEMINI.md`, o bien ejecuta `/memory add AGENTS.md` dentro de la sesión, o bien añade un `GEMINI.md` de una sola línea que diga `See AGENTS.md`.
 
 #### Qwen Code CLI — apto para el plan gratuito
 
@@ -78,6 +77,8 @@ Apúntalo al `AGENTS.md` de este repositorio con `/memory add AGENTS.md`. Plan g
 #### opencode — gratis (tú pones el modelo)
 
 Un agente nativo de terminal y de código abierto. La herramienta en sí es gratuita; tú aportas el proveedor del modelo (funcionan muchas opciones baratas y gratuitas, incluidos los modelos locales). Lee `AGENTS.md`.
+
+Es el runtime recomendado si quieres **elegir el modelo**: funciona con **todos los modelos de su catálogo** —Anthropic Claude, OpenAI GPT, Google Gemini, xAI, DeepSeek, Qwen, OpenRouter, Ollama, LM Studio, vLLM y cualquier endpoint compatible con OpenAI—. Elige uno con `/models`, uno para una ejecución concreta con `opencode run --model proveedor/modelo`, o fija un valor por defecto en `opencode.json`. Para `/apply` y `/rank`, mejor un modelo con llamada a herramientas y al menos ~32k de contexto.
 
 ```bash
 curl -fsSL https://opencode.ai/install | bash          # macOS / Linux
@@ -134,19 +135,19 @@ winget install charmbracelet.crush         # Windows
 
 | Herramienta | Coste | SO compatibles | Archivo de instrucciones incluido | Notas |
 |-------------|-------|----------------|------------------------------------|-------|
-| **Google Antigravity** | Plan gratuito | Windows, macOS, Linux | `AGENTS.md` | Interfaz gráfica + agéntica; sin clave de API. Ver sección 9 |
-| **Claude Code** | De pago (Pro/Max o créditos de la API) | Windows, macOS, Linux | `CLAUDE.md` (+ `.claude/`) | Único entorno donde los comandos `/barra` funcionan tal cual |
+| **Google Antigravity** | Plan gratuito | Windows, macOS, Linux | `AGENTS.md` | Interfaz gráfica + agéntica; sin clave de API. **Solo modelos Gemini** (Claude ya no está). Ver sección 9 |
+| **Claude Code** | De pago (Pro/Max o créditos de la API) | Windows, macOS, Linux | `CLAUDE.md` (+ `.claude/`) | Comandos `/barra` nativos; opencode los replica con `.opencode/commands/` |
 | **OpenAI Codex CLI** | Plan gratuito (cuenta de ChatGPT) o créditos de la API | Windows, macOS, Linux | `AGENTS.md` | Agente de terminal |
-| **Gemini CLI** | Plan gratuito (generoso) | Windows, macOS, Linux | `GEMINI.md` / `AGENTS.md` | Equivalente gratuito más cercano a Claude Code |
+| **Gemini CLI** | Retirado (18 jun 2026) | Windows, macOS, Linux | `GEMINI.md` / `AGENTS.md` | Sustituido por Antigravity CLI; solo instalaciones antiguas |
 | **Qwen Code CLI** | Plan gratuito (generoso) | Windows, macOS, Linux | `QWEN.md` / `AGENTS.md` | Fork de Gemini CLI |
-| **opencode** | Gratis (tú pones el modelo) | Windows, macOS, Linux | `AGENTS.md` | TUI de terminal |
+| **opencode** | Gratis (tú pones el modelo) | Windows, macOS, Linux | `AGENTS.md` | TUI de terminal; **cualquier modelo**: Claude, GPT, Gemini, OpenRouter, Ollama… |
 | **Aider** | Gratis (tú pones el modelo) | Windows, macOS, Linux | `CONVENTIONS.md` / `AGENTS.md` (vía `--read`) | Python; carga explícita de archivos |
 | **Cline** | Extensión gratuita (tú pones el modelo) | VS Code (todos los SO) | `AGENTS.md` / `.clinerules` | Extensión de editor |
 | **Continue** | Extensión gratuita (tú pones el modelo) | VS Code, JetBrains | `AGENTS.md` | Extensión de editor |
 | **Goose** | Gratis (tú pones el modelo) | Windows, macOS, Linux | `.goosehints` / `AGENTS.md` | CLI + escritorio |
 | **Crush** | Gratis (tú pones el modelo) | Windows, macOS, Linux | `CRUSH.md` / `AGENTS.md` | TUI de terminal |
 
-> **Consejo de coste para España:** las CLI de portales bajo `.agents/skills/*/cli/` son programas locales, así que rastrear portales de empleo no consume ningún crédito de IA. Lo único que pagas es el agente con el que las manejas, y los planes gratuitos de arriba (Antigravity, Gemini CLI) son más que suficientes. Los límites de los planes gratuitos cambian a menudo, así que comprueba la página del proveedor antes de confiar en uno.
+> **Consejo de coste para España:** las CLI de portales bajo `.agents/skills/*/cli/` son programas locales, así que rastrear portales de empleo no consume ningún crédito de IA. Lo único que pagas es el agente con el que las manejas, y los planes gratuitos de arriba (Antigravity con Gemini, u opencode con un modelo gratuito o local) son más que suficientes. Los límites de los planes gratuitos cambian a menudo, así que comprueba la página del proveedor antes de confiar en uno.
 
 ### Python
 
@@ -376,6 +377,7 @@ Las tres rutas producen el mismo resultado: archivos de perfil totalmente rellen
 | `07-interview-prep.md` | Ejemplos STAR a partir de tu experiencia |
 | `cv/main_example.tex` | Tu CV en LaTeX con datos reales |
 | `search-queries.md` | Consultas de búsqueda de empleo para `/scrape` |
+| `course-queries.md` | Consultas de cursos gratuitos para `/courses` (SEPE nacional + CCAA), solo si pediste cursos gratuitos |
 
 ### Volver a ejecutar la configuración
 
@@ -387,7 +389,7 @@ Puedes actualizar secciones concretas más adelante:
 /setup --section search
 ```
 
-La opción `--section search` es especialmente útil a medida que evolucionan tus prioridades. Vuelve a ejecutar la entrevista de configuración de la búsqueda y sugiere tipos de puesto que quizá no hayas considerado, a partir de tu perfil completo.
+La opción `--section search` es especialmente útil a medida que evolucionan tus prioridades. Vuelve a ejecutar la entrevista de configuración de la búsqueda y sugiere tipos de puesto que quizá no hayas considerado, a partir de tu perfil completo. Esa entrevista también pregunta si, además de empleo, quieres búsqueda de **cursos gratuitos/subvencionados** — en especial los del **SEPE** a nivel nacional (FUNDAE para ocupados, servicios de empleo de las CCAA para las ediciones programadas) — y, en caso afirmativo, qué temas, territorio y modalidad. La respuesta queda registrada en la subsección `### Free courses` de `CLAUDE.md`: `/scrape` ofrece entonces `/courses` como seguimiento opcional, y un «no» simplemente deja la búsqueda de cursos como opción voluntaria.
 
 ## 5. Opcional: configura el análisis comparativo de salarios
 
@@ -493,7 +495,7 @@ curl -fsSL https://antigravity.google/cli/install.cmd -o install.cmd && install.
 
 ### 9.2 Inicia sesión (plan gratuito)
 
-Abre Antigravity e inicia sesión con una **cuenta personal de Google**. El plan gratuito basta para usar este framework; no necesitas añadir un método de pago ni una clave de API. Elige un modelo en el panel del agente (los modelos Gemini están incluidos).
+Abre Antigravity e inicia sesión con una **cuenta personal de Google**. El plan gratuito basta para usar este framework; no necesitas añadir un método de pago ni una clave de API. Elige un modelo en el panel del agente: desde finales de 2026 Antigravity ofrece **solo los modelos Gemini de Google** — Google retiró los modelos Claude que incluía antes. Si quieres usar Claude, GPT o cualquier otro proveedor, cambia el runtime a **opencode** (sección 1, apartado «opencode»): las mismas especificaciones de este repositorio funcionan sin cambios.
 
 ### 9.3 Abre este repositorio como espacio de trabajo
 
@@ -514,7 +516,7 @@ Si enumera `.claude/commands/*.md` y `.claude/skills/*`, la detección ha funcio
 
 ### 9.5 Ejecuta los tres primeros pasos del flujo de trabajo
 
-Recuerda: los comandos `/barra` son archivos de comando de Claude Code (ver la sección 1). En Antigravity, le pides al agente que *siga el archivo*.
+Recuerda: en Claude Code y en opencode los comandos `/barra` son nativos (opencode los toma de `.opencode/commands/`). En Antigravity, le pides al agente que *siga el archivo*.
 
 1. **Configuración del perfil:** pídele al agente:
 
@@ -563,11 +565,12 @@ Si Bun no tiene compilación para tu CPU (algunos sistemas de 32 bits o ARMv7), 
 | **Invocación** | Comandos `/setup`, `/scrape`, `/apply` literales | Petición en lenguaje natural para seguir el archivo de especificación correspondiente de `.claude/…` |
 | **Interfaz** | Terminal | Interfaz gráfica (tipo IDE), con una CLI sin interfaz disponible |
 | **Coste** | Suscripción Pro/Max o créditos de la API | Plan gratuito |
+| **Modelos** | Claude (y los que configures en opencode u otro runtime) | Solo Gemini de Google; Claude ya no está disponible |
 | **Archivo de instrucciones** | `CLAUDE.md` | `AGENTS.md` |
 | **Subagentes / hooks** | Nativos (herramienta `Agent`, `.claude/settings.json`) | Panel de agente; los hooks y la configuración no se comparten |
 | **Comportamiento** | La implementación de referencia | Las mismas especificaciones, leídas mecánicamente: espera pequeñas diferencias de redacción o formato en el resultado |
 
-Las especificaciones son idénticas, así que tu perfil, tu tracker y tus documentos siguen siendo portables entre ambos: nada en este repositorio está atado a un único entorno.
+Las especificaciones son idénticas, así que tu perfil, tu tracker y tus documentos siguen siendo portables entre ambos: nada en este repositorio está atado a un único entorno. **opencode** ocupa un punto intermedio: ofrece comandos con barra nativos (`.opencode/commands/`) y, a la vez, funciona con cualquier modelo del catálogo.
 
 ## Solución de problemas
 

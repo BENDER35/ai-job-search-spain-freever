@@ -31,11 +31,22 @@ This project is mirrored between GitHub and GitLab for backup and accessibility.
 > [COMPATIBILIDAD.md](COMPATIBILIDAD.md) · [GUIA_TECNICA.md](GUIA_TECNICA.md) ·
 > [busqueda_ia_bajosrecursoseconomicos.md](busqueda_ia_bajosrecursoseconomicos.md)
 
+> [README.ca.md](README.ca.md) · [SETUP.ca.md](SETUP.ca.md) ·
+> [CONTRIBUTING.ca.md](CONTRIBUTING.ca.md) · [COMPATIBILIDAD.ca.md](COMPATIBILIDAD.ca.md) ·
+> [busqueda_ia_bajosrecursoseconomicos.ca.md](busqueda_ia_bajosrecursoseconomicos.ca.md)
+
+> [README.eu.md](README.eu.md) · [SETUP.eu.md](SETUP.eu.md) ·
+> [CONTRIBUTING.eu.md](CONTRIBUTING.eu.md) · [COMPATIBILIDAD.eu.md](COMPATIBILIDAD.eu.md) ·
+> [busqueda_ia_bajosrecursoseconomicos.eu.md](busqueda_ia_bajosrecursoseconomicos.eu.md)
+
+> Language selector: see LANGUAGE_SELECTOR.md
+
 An AI-powered job application framework built on [Claude Code](https://claude.com/claude-code) —
 and on **any other command-line AI agent** you prefer. Fork it, fill in your profile, and let
 your agent evaluate job postings, tailor your CV, write cover letters, and prepare you for
-interviews. The workflow runs on [Google Antigravity](https://antigravity.google/), Codex CLI,
-Gemini CLI, Qwen Code, opencode, Aider, Cline, Continue, Goose and Crush too — free options
+interviews. The workflow runs on [Google Antigravity](https://antigravity.google/) (Gemini models
+only since late 2026), Codex CLI, Gemini CLI, Qwen Code, opencode (any model, including Claude and
+GPT), Aider, Cline, Continue, Goose and Crush too — free options
 first; see [COMPATIBILITY.md](COMPATIBILITY.md) and [SETUP.md](SETUP.md) for the
 step-by-step instructions on Windows, macOS and Linux.
 
@@ -97,7 +108,7 @@ This fork (`BENDER35/ai-job-search-spain-freever`) is the Spanish-market adaptat
 | Area | What this fork adds |
 |------|---------------------|
 | **Job portals** | Spanish portals: `tecnoempleo-search` (Tecnoempleo), `infojobs-search` (InfoJobs, official API), `indeed-search` (Indeed), `infoempleo-search` (Infoempleo), `ticjob-search` (Ticjob), `disjob-search` (Disjob), `domestika-search` (Domestika), `eures-search` (EURES), `itjobs-search` (ITJobs), `jobfluent-search` (JobFluent), `jobtoday-search` (JobToday), `trabajos-search` (Trabajos.com), `serveo-search` (Serveo), `trabajarenlopublico-search` (Trabajar en lo público), `talent-search` (Talent.com), `turijobs-search` (Turijobs), `jobrapido-search` (Jobrapido), `jobijoba-search` (Jobijoba), `oficinaempleo-search` (Oficina Empleo), `studentjob-search` (StudentJob), `michaelpage-search` (Michael Page), `hosco-search` (Hosco), `randstad-search` (Randstad), `primerempleo-search` (Primerempleo) — alongside the country-agnostic `linkedin-search` and `freehire-search`. The four Danish demos stay installed but disabled (`enabled: false`). |
-| **AI runtimes** | Drive the workflow from Google Antigravity, Claude Code, Codex CLI, Gemini CLI, Qwen Code, opencode, Aider, Cline, Roo Code, Kilo Code, Continue, Goose, Crush, Cursor, Windsurf or Copilot agent mode — free options first. The canonical specs stay in `.claude/`; every other runtime reads a thin pointer file. Full matrix in [COMPATIBILITY.md](COMPATIBILITY.md). |
+| **AI runtimes** | Drive the workflow from Google Antigravity (Gemini models only since late 2026), Claude Code, Codex CLI, Gemini CLI, Qwen Code, opencode (any model), Aider, Cline, Roo Code, Kilo Code, Continue, Goose, Crush, Cursor, Windsurf or Copilot agent mode — free options first. The canonical specs stay in `.claude/`; every other runtime reads a thin pointer file. Full matrix in [COMPATIBILITY.md](COMPATIBILITY.md). |
 | **Operating systems** | Windows 10/11, macOS (Intel and Apple Silicon) and Linux (x64 and ARM64, including Raspberry Pi 4/5). 32-bit x86 and ARMv7 have no Bun build: the TypeScript portal CLIs then run under Node.js 22+ (`node --experimental-strip-types`) or `npx tsx`. Details in [COMPATIBILITY.md](COMPATIBILITY.md) and `python3 tools/check_platform.py`. |
 | **Documentation** | Spanish mirrors of every top-level document, a technical guide in both languages ([TECHNICAL_GUIDE.md](TECHNICAL_GUIDE.md) / [GUIA_TECNICA.md](GUIA_TECNICA.md)), and [busqueda_ia_bajosrecursoseconomicos.md](busqueda_ia_bajosrecursoseconomicos.md) — a free-tier, low-budget guide to the AIs you can use for a job search (including Ollama on old hardware), with DOCX and PDF editions. |
 
@@ -105,7 +116,7 @@ Everything else — the `/setup` → `/scrape` → `/rank` → `/apply` → `/in
 
 ## Prerequisites
 
-- [Claude Code](https://claude.com/claude-code) (CLI). Claude Code has no free tier: you need a Claude Pro/Max/Team subscription or Anthropic API credits (pay-per-token, usually cheaper for occasional use). **This fork does not require Claude Code** — any command-line agent can drive the same specs (Google Antigravity, Codex CLI, Gemini CLI, Qwen Code, opencode, Aider, Cline, Continue, Goose, Crush, ...), and the free-tier options are documented in [SETUP.md](SETUP.md#which-aicli-agent-to-use-all-are-optional-but-pick-one) and [COMPATIBILITY.md](COMPATIBILITY.md). The portal search skills work in every one of them out of the box.
+- [Claude Code](https://claude.com/claude-code) (CLI). Claude Code has no free tier: you need a Claude Pro/Max/Team subscription or Anthropic API credits (pay-per-token, usually cheaper for occasional use). **This fork does not require Claude Code** — any command-line agent can drive the same specs (Google Antigravity, Codex CLI, Gemini CLI, Qwen Code, opencode, Aider, Cline, Continue, Goose, Crush, ...), and the free-tier options are documented in [SETUP.md](SETUP.md#which-aicli-agent-to-use-all-are-optional-but-pick-one) and [COMPATIBILITY.md](COMPATIBILITY.md). Note that Antigravity now ships **Gemini models only**; **opencode** is the runtime that works with **any model** (Claude, GPT, Gemini, OpenRouter, Ollama, ...). The portal search skills work in every one of them out of the box.
 - Python 3.10+
 - [Bun](https://bun.sh) (for job search CLI tools)
 - LaTeX distribution with `lualatex` and `xelatex`: [TeX Live](https://tug.org/texlive/), [MacTeX](https://tug.org/mactex/), [TinyTeX](https://yihui.org/tinytex/), or [MiKTeX](https://miktex.org/). The CV compiles with `lualatex` (pdflatex often fails on modern MiKTeX installs with `fontawesome5` font-expansion errors); the cover letter compiles with `xelatex` because `cover.cls` requires `fontspec`. If using a minimal TeX install such as TinyTeX or BasicTeX, install the extra packages listed in [SETUP.md](SETUP.md#minimal-tex-install-tinytexbasictex).
@@ -159,7 +170,9 @@ Read .claude/commands/setup.md and follow it for this repository.
 
 Every workflow in this README (`/scrape`, `/rank`, `/apply`, `/interview`, `/outcome`, …) has
 the same shape: `.claude/commands/<name>.md` is the spec, and the skills it invokes live in
-`.claude/skills/` and `.agents/skills/`. Step-by-step instructions per runtime and per OS are in
+`.claude/skills/` and `.agents/skills/`. **opencode** users do not need the plain-language prompt:
+the repository ships thin wrappers in `.opencode/commands/`, so `/setup`, `/scrape`, `/apply`, …
+are native slash commands there too. Step-by-step instructions per runtime and per OS are in
 [SETUP.md](SETUP.md); the full runtime matrix is in [COMPATIBILITY.md](COMPATIBILITY.md).
 
 `/setup` offers three paths: read your `documents/` folder if you have one populated (CV PDF, LinkedIn export, diplomas, reference letters, past applications), import a single CV pasted in chat, or walk through an interview. It auto-detects what you have and asks. Documents-folder mode is idempotent and safe to re-run as you add more material; see `documents/README.md` for the layout.
@@ -199,6 +212,7 @@ Postings are treated as untrusted input (the workflow follows no instructions em
 - **`/rank`** bridges `/scrape` and `/apply`: it batch-scores all newly scraped postings against the fit framework (parallel agents fetch each posting and score the five evaluation dimensions) and returns a ranked shortlist with honest per-job strengths and gaps. Deal-breakers veto, deadlines get urgency flags, dead postings get marked expired. Pick a number and it hands off to the full `/apply` workflow.
 - **`/expand`** enriches your profile by scanning public sources you've already linked in it (GitHub repos, portfolio site, Kaggle, Google Scholar) and looking up syllabi for named courses and certifications. Discovered competencies are added to your profile with a source tag. Useful right after `/setup` to surface skills that documents alone don't make explicit.
 - **`/upskill`** analyzes the gap between your profile, your tracked job postings, and your ranked-but-untracked postings (`/rank`'s recorded gaps in `seen_jobs.json`) — or a single posting via `/upskill <URL>`. Produces a prioritized heatmap of skill gaps and a learning plan with web-searched study resources and time estimates. Useful for career planning between applications.
+- **`/courses`** searches **free or publicly subsidised courses** (*formación para el empleo*), SEPE national entry points first (iniciativas, Catálogo de Especialidades Formativas, FUNDAE for employed workers), then the autonomous-community employment services in your scope. `/setup` asks during onboarding whether you also want courses searched besides jobs — especially the SEPE's — and records the answer in `CLAUDE.md`; `/scrape` then offers `/courses` as an optional follow-up, and `/courses` itself asks once if the preference was never recorded. Priced listings are excluded by default (`--paid-ok` overrides), unstated dates/costs are shown as unknown (never invented), and enrolment stays manual.
 - **`/html-report`** generates a self-contained HTML dashboard from `job_search_tracker.csv` and the application archives — stat cards, status/sector/channel/funnel charts (inline SVG, no external dependencies), and a filterable applications table. Opens directly in a browser, fully offline. Re-run it any time after `/apply` or `/outcome` adds new entries.
 - **`/add-template`** registers your own CV or cover letter template (LaTeX, Typst, or another toolchain) in place of the stock ones. It captures the template's instructions (source extension, compile command, fonts, style rules, page limit), runs a mandatory test compile, and wires the template into `/apply`. See [Custom templates](#custom-templates) below.
 - **`/add-portal`** generates a job-portal search skill for a job board in your market. It investigates the portal (search URL pattern, result structure, access rules), scaffolds the CLI skill from the same structure as the shipped ones, and test-runs a live query before registering. See [Job search tools](#job-search-tools) below.
@@ -218,6 +232,7 @@ ai-job-search/
 │   │   ├── add-template.md            # /add-template register custom templates (LaTeX, Typst, ...)
 │   │   ├── add-portal.md              # /add-portal generate a job-portal search skill for your market
 │   │   ├── rank.md                    # /rank triage scraped jobs into a ranked shortlist
+│   │   ├── courses.md                 # /courses search free courses (SEPE + CCAA)
 │   │   ├── outcome.md                 # /outcome record application results, archive materials
 │   │   ├── gmail-sync.md              # /gmail-sync auto-detect application status from Gmail
 │   │   ├── interview.md               # /interview stage-specific prep pack + mock interview
@@ -235,8 +250,10 @@ ai-job-search/
 │   │   │   ├── 06-cover-letter-templates.md # LaTeX cover letter templates
 │   │   │   └── 07-interview-prep.md   # STAR examples + interview framework
 │   │   ├── job-scraper/               # Job search orchestration
+│   │   ├── course-scraper/            # Free-course search orchestration (SEPE + CCAA)
 │   │   └── upskill/                   # /upskill skill gap analysis and learning plan
 │   └── settings.json                  # Claude Code permissions (shared, scoped)
+├── .opencode/commands/                # Thin /name wrappers: native opencode slash commands
 ├── .agents/skills/                    # Job portal CLI tools
 │   ├── indeed-search/                 # Indeed (global job board)
 │   ├── infoempleo-search/             # Infoempleo (Spanish job board)
@@ -244,6 +261,7 @@ ai-job-search/
 │   ├── disjob-search/                   # Disjob (Spain inclusive job board)
 │   ├── domestika-search/                 # Domestika (Spain creative job board)
 │   ├── eures-search/                     # EURES (EU-wide REST API incl. Spain)
+│   ├── sepe-cursos-search/               # SEPE national training entry points (courses)
 │   ├── itjobs-search/                    # ITJobs (Spain IT job board)
 │   ├── jobfluent-search/                 # JobFluent (Spain tech job board)
 │   ├── jobtoday-search/                  # JobToday (Spain high-volume job board)

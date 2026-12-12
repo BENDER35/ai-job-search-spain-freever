@@ -28,7 +28,7 @@ money (bring-your-own key), or a free hosted tier exists with limits.
 
 | Tool | Free tier? | Windows | macOS | Linux | Auto-discovers our instructions? | How it's driven |
 |------|-----------|---------|-------|-------|----------------------------------|-----------------|
-| **Google Antigravity** | Free (Individual tier); Pro / Ultra paid | ✓ | ✓ | ✓ | Yes - `AGENTS.md` and `GEMINI.md`, plus `.agents/skills/` | Open the repo in the agent-first IDE; the agent reads the pointer, then ask it to follow `.claude/commands/<name>.md` |
+| **Google Antigravity** | Free (Individual tier; **Gemini models only** - Claude models were removed in late 2026); Pro / Ultra paid | ✓ | ✓ | ✓ | Yes - `AGENTS.md` and `GEMINI.md`, plus `.agents/skills/` | Open the repo in the agent-first IDE; the agent reads the pointer, then ask it to follow `.claude/commands/<name>.md` |
 | **Claude Code** | Paid - no free tier (Pro / Max / Team subscription or API credits) | ✓ | ✓ | ✓ | Yes, natively - `CLAUDE.md`, `.claude/commands/`, `.claude/skills/` | `claude`, then `/setup`, `/scrape`, `/apply`, ... |
 | **OpenAI Codex CLI** | Freemium - CLI is free/open-source; the model needs ChatGPT Plus/Pro or API credits | ✓ | ✓ | ✓ | Yes - `AGENTS.md` | `codex`; ask it to follow `.claude/commands/<name>.md` |
 | **Gemini CLI** | Was free (60 req/min, 1,000/day) - **retired 18 Jun 2026** in favour of Antigravity CLI | ✓ | ✓ | ✓ | Yes - `GEMINI.md` | `gemini` (legacy installs only); otherwise use Antigravity |
@@ -47,8 +47,11 @@ money (bring-your-own key), or a free hosted tier exists with limits.
 | **Windsurf** | Freemium - free tier; Pro ~$15/mo | ✓ | ✓ | ✓ | Yes - `.windsurfrules` (legacy), `.windsurf/rules/`, and `AGENTS.md` | Open the folder |
 
 If you do not need Claude Code specifically, **Google Antigravity is the
-recommended no-cost starting point** for a full agentic IDE, and **opencode,
-Goose or Crush** are the low-cost terminal options; see below.
+recommended no-cost starting point** for a full agentic IDE running Google's
+Gemini models, and **opencode** is the recommended terminal option when you want
+to choose the model yourself - Claude, GPT, Gemini, OpenRouter, Ollama or any
+OpenAI-compatible endpoint. Goose and Crush are the other low-cost terminal
+options; see below.
 
 ## Model providers (Ollama, OpenRouter, Qwen, and friends)
 
@@ -60,7 +63,7 @@ choice, and several of them are free or run entirely on your machine:
 | **Ollama** (local) | Local server, OpenAI-compatible API at `http://localhost:11434` | Yes - no account, no key | Runs open-weight models (Llama, Qwen, Mistral, Gemma, Phi, DeepSeek) on your own hardware. Best for offline / zero-cost setups. Model/RAM table in `busqueda_ia_bajosrecursoseconomicos.md`. |
 | **OpenRouter** | Cloud aggregator, OpenAI-compatible API | Freemium - free models available (e.g. `meta-llama/llama-3.3-70b-instruct:free`, `qwen/qwen3-8b:free`) | One key, hundreds of models. Good for trying several models without separate accounts. |
 | **Qwen (DashScope)** | Cloud API | Freemium - free quota on registration | Alibaba's hosted Qwen models. |
-| **Google AI Studio (Gemini)** | Cloud API | Free tier (rate-limited) | Gemini models; the Gemini CLI uses this. |
+| **Google AI Studio (Gemini)** | Cloud API | Free tier (rate-limited) | Gemini models, also reachable through Google Antigravity. |
 | **Groq / Cerebras** | Cloud API | Free tier | Fast inference for open-weight models. |
 | **GitHub Models** | Cloud API | Free with GitHub account | Good for CI/experimentation. |
 
@@ -69,11 +72,11 @@ choice, and several of them are free or run entirely on your machine:
 - **Aider** — `aider --model ollama/qwen2.5:7b` (Ollama) or `aider --model openrouter/meta-llama/llama-3.3-70b-instruct:free`. Set `OLLAMA_API_BASE` or `OPENROUTER_API_KEY` in the environment. See `aider --list-models`.
 - **Goose** — set the provider in `~/.config/goose/config.yaml` (`provider: ollama`, `model: qwen2.5:7b`) or use the OpenRouter provider with `OPENROUTER_API_KEY`.
 - **Qwen Code CLI** — point at a local Ollama model with `--model ollama:qwen2.5:7b`, or at DashScope with a key. The OAuth free tier ended 15 Apr 2026.
-- **opencode** — pick the model in its TUI; Ollama and OpenRouter are supported providers out of the box.
+- **opencode** — works with **every model its catalog exposes**: Anthropic Claude, OpenAI GPT, Google Gemini, xAI, DeepSeek, Qwen, OpenRouter, Ollama, LM Studio, vLLM and any OpenAI-compatible endpoint. Pick one with `/models`, choose one for a single run with `opencode run --model provider/model`, or set a project default in `opencode.json`. This is the simplest way to keep using Claude now that Antigravity no longer offers it, or to switch to a free local model without touching anything in this repo.
 - **Cline / Kilo Code / Continue** — set the provider to "Ollama" or "OpenRouter" in the extension settings and supply the base URL / key.
 - **Claude Code** — requires a Claude subscription or API credits (no free tier). Use one of the above runtimes for a zero-cost setup.
 
-The framework itself is model-agnostic: the canonical specs in `.claude/` are plain Markdown, and the portal CLIs are pure TypeScript with no LLM dependency. Any model that can follow instructions and call tools (or just run shell commands) works.
+The framework itself is model-agnostic: the canonical specs in `.claude/` are plain Markdown, and the portal CLIs are pure TypeScript with no LLM dependency. Any model that can follow instructions and call tools (or just run shell commands) works. In practice, prefer a model with **tool calling** and a context window of at least ~32k for the multi-step `/apply` and `/rank` workflows; very small local models can still run `/scrape` and `/setup` but may lose the thread on the longer ones.
 
 ## How the thin-pointer design works
 
@@ -89,26 +92,46 @@ Nothing is duplicated, so an upstream improvement reaches every runtime at once.
 | Canonical workflow specs | [`.claude/`](.claude/) | `.claude/commands/*.md` (setup, scrape, rank, apply, outcome, interview, upskill, ...) and `.claude/skills/*/SKILL.md`. |
 | Portal search CLIs | [`.agents/skills/`](.agents/skills/) | Portable "Agent Skills": one `SKILL.md` per portal, auto-discovered by `/scrape`. |
 | Thin pointer files | repo root and dotfiles | Tell a specific runtime where the above live; they contain **no** specs. |
+| Native opencode commands | [`.opencode/commands/`](.opencode/commands/) | One thin `/name` pointer per workflow; it only says "read the canonical spec and run it". |
 
 **Which file each runtime reads:**
 
 - **Claude Code** reads `CLAUDE.md` and the `.claude/` tree natively.
-- **Google Antigravity** reads `AGENTS.md` and `GEMINI.md`.
-- **Codex CLI, opencode, Zed, Windsurf, Crush, Kilo Code** read `AGENTS.md`.
-- **Gemini CLI** reads `GEMINI.md`; **Qwen Code** reads `QWEN.md`.
+- **Google Antigravity** reads `GEMINI.md` (and `AGENTS.md`); legacy **Gemini CLI** installs read it too.
+- **opencode** reads `AGENTS.md`, auto-discovers `.claude/skills/` and `.agents/skills/`, and turns `.opencode/commands/<name>.md` into native `/name` commands.
+- **Codex CLI, Zed, Windsurf, Crush, Kilo Code** read `AGENTS.md`; **Qwen Code** reads `QWEN.md`.
 - **Cline** reads `.clinerules`; **Cursor** reads `.cursor/rules/*.mdc` (and `AGENTS.md`).
 - **Aider** reads `CONVENTIONS.md` when you load it; **Goose** reads `.goosehints`.
 - **GitHub Copilot** reads `.github/copilot-instructions.md` (and `AGENTS.md`).
 
-**Slash commands are a Claude Code artifact.** `/setup`, `/scrape`, `/apply` and
-the rest are triggered by Claude Code reading `.claude/commands/<name>.md`. In
-**every other runtime** you do the same thing by hand:
+**Slash commands work natively in Claude Code and opencode.** `/setup`, `/apply`,
+`/rank` and the rest are triggered by Claude Code reading
+`.claude/commands/<name>.md`. opencode does not read that directory, so this repo
+mirrors it with thin pointers in `.opencode/commands/<name>.md` (plus `scrape`
+and `upskill`, the two skills that are invoked like commands); each wrapper only
+says "read the canonical spec and run it" (`/courses` is a command file whose
+canonical spec is the `course-scraper` skill). In **every other runtime** you do the
+same thing by hand:
 
 - To run a workflow, ask the agent to **execute the matching spec file** - e.g.
-  *"follow `.claude/commands/scrape.md`"* or *"read
-  `.claude/commands/apply.md` and do what it says"*.
+  *"follow `.claude/commands/apply.md`"* or *"read
+  `.claude/commands/setup.md` and do what it says"*.
 - To load a skill, ask it to read **`.claude/skills/<name>/SKILL.md`** (or the
-  portal skill at `.agents/skills/<name>/SKILL.md`).
+  portal skill at `.agents/skills/<name>/SKILL.md`). `/scrape` is the
+  `job-scraper` skill: its spec is `.claude/skills/job-scraper/SKILL.md`.
+
+**Tool names are written for Claude Code.** The specs name `Read`, `Glob`,
+`Grep`, `Edit`, `Write`, `Bash`, `WebFetch`, `WebSearch`, `Skill` and `Agent`.
+When you drive the same spec from another runtime, map them to that runtime's
+equivalents - in **opencode** those are `read`, `glob`, `grep`, `edit`, `write`,
+`bash`, `webfetch`, `websearch`, `skill` and `task`/`subagent` (for subagents).
+If a runtime has no web search or fetch tool, use the posting text the user
+pastes, or the portal CLI `detail` command, instead. The workflow specs also
+carry their own runtime notes: `/apply` and `/rank` explain what to do when the
+named subagents (`posting-fetcher`, `application-reviewer`, `posting-scorer`) are
+not installed, and how to replace Claude Code's `${SCRATCHPAD}` variable with a
+temp directory. This is a naming exercise, not a rewrite: the rules themselves
+are unchanged.
 
 That is the whole compatibility story: same files, different day job.
 
@@ -116,11 +139,14 @@ That is the whole compatibility story: same files, different day job.
 
 **Google Antigravity** is Google's **agent-first IDE** - a coding environment
 built around an autonomous agent rather than around autocomplete. It has a **free
-Individual tier** (with weekly usage limits), runs on **Windows, macOS and
-Linux**, and can drive Google's Gemini models plus others (Claude, GPT-OSS).
-Critically for this repo, it **auto-discovers rules from `AGENTS.md` or
-`GEMINI.md`** and reads skills in the `.agents/skills/` Agent Skills format, so
-this workspace works with no per-runtime setup.
+Individual tier** (with weekly usage limits) and runs on **Windows, macOS and
+Linux**. Since late 2026 it serves **Google's Gemini models only**: Google removed
+the Claude models it used to offer. If you want Claude, GPT or any other
+provider's model, use **opencode** (or another bring-your-own-model runtime)
+instead - the repository is the same. Critically for this repo, Antigravity
+**auto-discovers rules from `AGENTS.md` or `GEMINI.md`** and reads skills in the
+`.agents/skills/` Agent Skills format, so this workspace works with no
+per-runtime setup.
 
 Google also **retired Gemini CLI on 18 June 2026** and folded that audience into
 **Antigravity CLI** (backward-compatible with Gemini CLI constructs). The
@@ -260,10 +286,11 @@ and test-runs a live query before registering it.
   published builds and the fact that this repo ships no compiled binaries - but
   it was not run on those machines as part of this fork.
 - **Agent tools change fast.** Free tiers, instruction-file names and some
-  products' very existence shifted during 2026 (Gemini CLI retired; Roo Code
-  discontinued; Continue's status reported as discontinued). The names above are
-  the conventions as of **October 2026**; if a tool ignores a pointer file, check
-  its own docs for the current convention.
+  products' very existence shifted during 2026 (Gemini CLI retired; Google
+  removed Claude models from Antigravity; Roo Code discontinued; Continue's
+  status reported as discontinued). The names above are the conventions as of
+  **December 2026**; if a tool ignores a pointer file, check its own docs for the
+  current convention.
 - **No runtime is guaranteed.** Claude Code is the reference runtime the upstream
   framework is tested against. The other runtimes read the same specs, but their
   behaviour is not covered by this repo's CI.

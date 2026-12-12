@@ -1,19 +1,32 @@
-
 # --- espejo estándar GitLab -> GitHub ---
+# NOTA (2026-12-12): el espejo BIDIRECCIONAL ya no depende de este pipeline.
+# En la práctica el pipeline automática fallaba siempre con
+# `ci_quota_exceeded` (cuota de minutos CI del nivel gratuito agotada), así
+# que el espejo se hace desde GitHub Actions en ambos sentidos:
+#   GitHub -> GitLab : .github/workflows/mirror-estandar.yml   (en cada push)
+#   GitLab -> GitHub : .github/workflows/mirror-pull-gitlab.yml (programado c/6h + manual)
+# Este job queda solo como vía manual de emergencia (web), sin consumir
+# cuota en cada push y sin fallar si falta GH_TOKEN.
 espejo_a_github_bidirectional:
   stage: deploy
   image: alpine:3.20
+  allow_failure: true
   variables:
     GIT_DEPTH: "0"
     GIT_STRATEGY: fetch
   before_script:
     - apk add --no-cache bash git
   script:
+    - |
+      if [ -z "${GH_TOKEN:-}" ]; then
+        echo "GH_TOKEN no definido: espejo omitido. Usa el pull programado de GitHub Actions (mirror-pull-gitlab.yml) o define la variable."
+        exit 0
+      fi
     - chmod +x scripts/mirror-to-github.sh
     - GITHUB_REPO="BENDER35/ai-job-search-spain-freever.git" bash scripts/mirror-to-github.sh
   rules:
     - if: '$CI_COMMIT_MESSAGE =~ /\[mirror-skip\]/'
       when: never
-    - if: '$CI_PIPELINE_SOURCE == "push"'
-    - if: '$CI_COMMIT_TAG'
     - if: '$CI_PIPELINE_SOURCE == "web"'
+      when: manual
+    - when: never

@@ -23,6 +23,9 @@ Este repositorio es un espacio de trabajo para búsqueda de empleo. El agente ac
 - **Status:** En búsqueda activa de empleo — disponibilidad inmediata, jornada completa
 - **LinkedIn headline:** "Técnico de Sistemas Microinformáticos y Redes | Soporte TI"
 
+### Free courses
+- **Free courses:** yes — además de empleo, buscar también cursos gratuitos/subvencionados, **en especial del SEPE** (nacional; FUNDAE para ocupados) y de todas las comunidades autónomas; topics: sistemas microinformáticos, redes, ciberseguridad, operación de sistemas/servidores, soporte TI; modality: online/teleformación o presencial en el área metropolitana de Madrid; free/subsidised only
+
 ### Work authorization
 <!-- One entry per country you apply in, always naming the country, entries separated by "; ".
 "Denmark: citizen, no sponsorship needed" skips the Eligibility Gate for postings in Denmark only.
@@ -146,7 +149,7 @@ Gate in 04-job-evaluation.md; /setup asks. -->
 4. **Verify both documents** (see Verification Checklist below)
 5. Prepare interview talking points based on the role requirements and your strengths
 
-**Important:** When mentioning agentic coding or AI tooling in CVs/cover letters, explicitly reference **Claude Code** by name.
+**Important:** When mentioning agentic coding or AI tooling in CVs/cover letters, name the tool the candidate actually uses, as stated in this profile. Never claim a tool the profile does not mention — do not write "Claude Code" just because it is the reference runtime, and do not name opencode, Antigravity or any other tool unless the profile says the candidate uses it.
 
 ## Verification Checklist
 After creating or updating a CV or cover letter, re-read the generated file and verify **all** of the following before presenting to the user. Report the results as a pass/fail checklist.
@@ -172,7 +175,7 @@ After creating or updating a CV or cover letter, re-read the generated file and 
 ### Quality
 - [ ] No LaTeX syntax errors (balanced braces, correct commands)
 - [ ] No spelling or grammar errors
-- [ ] Agentic coding / AI tooling references mention **Claude Code** by name
+- [ ] Agentic coding / AI tooling references name only the tools the candidate actually uses (per the profile), never a tool the profile does not mention
 - [ ] Echo traps checked per `10-echo-traps.md`: no posting voice words or 5+ word phrases copied from the posting or the company's own pages left unflagged
 - [ ] Cover letter is addressed to the correct person (or "Dear Hiring Manager" if unknown)
 - [ ] Cover letter fits approximately one page

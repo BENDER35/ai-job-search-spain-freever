@@ -1,0 +1,66 @@
+name: Release ZIP
+
+# Fork release: pushing a v* tag (or manual dispatch with a version) builds
+# ai-job-search-spain-freever-<version>.zip via scripts/build_release_zip.sh
+# and publishes it as a GitHub Release asset. The upstream weekly SemVer
+# release.yml stays upstream-only; this one is for forks that cut their own
+# dated releases. The tag also flows to GitLab through mirror-estandar.yml.
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to build and release, e.g. v2026.12.12-cursos-sepe"
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-zip-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  release-zip:
+    name: Build ZIP and publish GitHub Release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Build release ZIP
+        env:
+          VERSION_INPUT: ${{ inputs.version }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          version="${VERSION_INPUT:-$REF_NAME}"
+          case "$version" in
+            v*) ;;
+            *) version="v$version" ;;
+          esac
+          bash scripts/build_release_zip.sh "$version" dist
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+
+      - name: Publish release with ZIP asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          zip_file=$(find dist -maxdepth 1 -name 'ai-job-search-spain-freever-*.zip' | head -n 1)
+          test -n "$zip_file"
+          if gh release view "$VERSION" >/dev/null 2>&1; then
+            gh release upload "$VERSION" "$zip_file" --clobber
+          else
+            gh release create "$VERSION" "$zip_file" \
+              --title "AI Job Search Spain (fork) $VERSION" \
+              --generate-notes \
+              --verify-tag
+          fi

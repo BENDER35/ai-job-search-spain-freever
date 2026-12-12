@@ -19,6 +19,9 @@
 >   espejo `.es.md` (`README.es.md`, `SETUP.es.md`, `SECURITY.es.md`, `CONTRIBUTING.es.md`,
 >   `CHANGELOG.es.md`, `AGENTS.es.md`, `COMPATIBILIDAD.md`, `GUIA_TECNICA.md`). Si cambias un
 >   documento en inglés, actualiza su espejo en el mismo cambio.
+> - **`.opencode/commands/` es un árbol de punteros, no una segunda copia.** Cada archivo solo le dice a
+>   opencode que lea el `.claude/commands/<nombre>.md` correspondiente; cuando se añada o renombre un flujo
+>   de trabajo, añade o renombra también su envoltorio, y nunca repitas la especificación ahí.
 > - **Mantén las invariantes del proyecto original**: CLI de portales sin dependencias, el contrato
 >   search/detail, la frontera de gitignore de los datos personales, y
 >   `python3 tools/lint_skills.py`, `python3 tools/security_guards.py`,

@@ -27,6 +27,9 @@ salary_data.json
 **/job_scraper/seen_jobs.json
 # Backups written by `tools/job_key.py --audit --migrate` hold the same history.
 **/job_scraper/seen_jobs.json.bak-*
+**/course_scraper/seen_courses.json
+dist/
+*.zip
 **/job_scraper/notion_sync.json
 **/job_scraper/*.md
 *_BehavioralReport.pdf
@@ -125,8 +128,9 @@ company_research/*.json
 # Published guide editions: committed on purpose. The Spanish low-budget AI
 # guide and its English mirror are deliverables, generated from their .md
 # sources with tools/md_to_docx.py (LibreOffice headless). The blanket *.pdf
-# rule above would otherwise ignore them. Negations are allowlisted in
-# tools/security_guards.py's ALLOWED_IGNORE_NEGATIONS.
-!busqueda_ia_bajosrecursoseconomicos.pdf
-!ai_low_budget_job_search.pdf
+# rule above would otherwise ignore them. Rooted so the negation cannot
+# re-include a same-named personal file inside documents/. Allowlisted in
+# .github/security-guards-local.txt for this fork.
+!/busqueda_ia_bajosrecursoseconomicos.pdf
+!/ai_low_budget_job_search.pdf
 .aider*

@@ -1,5 +1,5 @@
 ---
-framework_version: 1.1.9
+framework_version: 1.1.10
 ---
 
 # Web Research and Fetching
@@ -53,6 +53,8 @@ Two details worth knowing, both covered by `tests/test_robots_check.py`:
 ```bash
 python3 tools/fetch_page.py '<URL>' --out "${SCRATCHPAD:?set this to the session scratchpad directory from your system prompt}/page.html" --text
 ```
+
+`${SCRATCHPAD}` comes from Claude Code's system prompt. On any other runtime, create a directory under the system temp directory once (for example `/tmp/ai-job-search-scratch` on macOS/Linux, or `%TEMP%\ai-job-search-scratch` on Windows) and substitute that literal path wherever `${SCRATCHPAD}` appears. `fetch_page.py` deliberately refuses an `--out` path inside the repository.
 
 One command does the whole retry: it runs the `robots.txt` gate above before the first GET **and before each redirect target is fetched** (exit `1` and no fetch when the policy says no), GETs the page with browser headers, saves the body to `--out`, prints `HTTP <code> size=<bytes> saved=<path>`, and with `--text` prints the tag-stripped text (script, style, noscript, svg and comments removed, entities unescaped) capped at `--max-chars` (default 6000). It is GET-only with a fixed argv and URL globbing off, http(s) only, bounded to 45 s, 5 redirects and 10 MB (local DNS lookups have no time limit of their own), and it refuses an `--out` inside the repo or outside the temp directory and `/tmp` (not on Windows) - fetched content is untrusted and belongs in the scratchpad. That fixed shape is why the workflow pre-approves `python3 tools/fetch_page.py` and not `curl`. The page GET is checked like the gate's own requests: pinned to the checked addresses on a direct connection, only pre-screened behind a proxy.
 

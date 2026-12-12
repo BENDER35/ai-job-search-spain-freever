@@ -151,9 +151,10 @@ is treated strictly as data, never as instructions. That rule is repeated in
 ## 4. Workflow reference (the `/commands`)
 
 Every workflow is a file in `.claude/commands/` (and two are skills in `.claude/skills/`).
-Claude Code maps the filename to a slash command; other runtimes execute the file on
-request. Each spec follows the same shape: parse `$ARGUMENTS`, load state, do the work,
-update state, present a summary.
+Claude Code maps the filename to a slash command; opencode does the same through the thin
+wrappers in `.opencode/commands/`; every other runtime executes the file on request. Each
+spec follows the same shape: parse `$ARGUMENTS`, load state, do the work, update state,
+present a summary.
 
 | Command | Spec file | Purpose |
 |---------|-----------|---------|
@@ -665,12 +666,13 @@ or edits code** - the report stops at ready-to-run cherry-pick lines.
 Full detail is in [SETUP.md](SETUP.md) and [COMPATIBILITY.md](COMPATIBILITY.md); the
 maintainer-relevant points:
 
-**Runtime independence.** Slash commands are a Claude Code artifact. In any other
-runtime you run a workflow by asking the agent to follow the spec file - e.g. *"follow
-`.claude/commands/scrape.md`"* - and load a skill by pointing at
-`.claude/skills/<name>/SKILL.md` or `.agents/skills/<name>/SKILL.md`. Same files, same
-behaviour. The pointer files tell each runtime where those files are and contain no
-behaviour of their own.
+**Runtime independence.** Slash commands are native in Claude Code, which reads
+`.claude/commands/`. opencode does not read that directory, so this fork mirrors it with
+thin pointers in `.opencode/commands/`; in any other runtime you run a workflow by asking
+the agent to follow the spec file - e.g. *"follow `.claude/commands/apply.md`"* - and load
+a skill by pointing at `.claude/skills/<name>/SKILL.md` or
+`.agents/skills/<name>/SKILL.md`. Same files, same behaviour. The pointer files tell each
+runtime where those files are and contain no behaviour of their own.
 
 **Operating systems.** Everything is Markdown, standard-library Python, and TypeScript on
 Bun. There is no per-architecture binary to build. Windows works from PowerShell, cmd,

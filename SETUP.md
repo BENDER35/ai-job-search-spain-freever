@@ -14,6 +14,20 @@ npm install -g @anthropic-ai/claude-code
 
 You'll need an Anthropic API key or a Claude Pro/Team subscription. See the [Claude Code docs](https://docs.anthropic.com/en/docs/claude-code) for details.
 
+### Which AI/CLI agent to use (all are optional, but pick one)
+
+Nothing in this repository is tied to Claude Code: the specs are plain Markdown and the portal CLIs are TypeScript with no LLM dependency. Install **one** agent, open this repository as its workspace, and ask it to follow `.claude/commands/<name>.md`. The full matrix is in [COMPATIBILITY.md](COMPATIBILITY.md); the two free starting points are:
+
+- **Google Antigravity** - a free agentic IDE on Windows, macOS and Linux, no API key needed. Since late 2026 it serves **Google's Gemini models only**: Google removed the Claude models it used to offer. It auto-discovers `AGENTS.md`/`GEMINI.md` and `.agents/skills/`. The step-by-step walkthrough is in [SETUP.es.md section 9](SETUP.es.md#9-google-antigravity-configuración-paso-a-paso-windows-macos-y-linux).
+- **opencode** - a free, open-source terminal agent that reads `AGENTS.md` and works with **every model in its catalog**: Anthropic Claude, OpenAI GPT, Google Gemini, xAI, DeepSeek, Qwen, OpenRouter, Ollama, LM Studio, vLLM and any OpenAI-compatible endpoint. Pick one with `/models`, or set a default in `opencode.json`. It also exposes the workflows as native slash commands (`/setup`, `/scrape`, `/apply`, ...) through the thin wrappers in [`.opencode/commands/`](.opencode/commands/).
+
+```bash
+curl -fsSL https://opencode.ai/install | bash   # macOS / Linux
+npm install -g opencode-ai                       # any OS (Node.js)
+```
+
+Codex CLI, Qwen Code, Aider, Cline, Kilo Code, Continue, Goose, Crush, Zed, Cursor, Windsurf and GitHub Copilot agent mode all work through their own pointer files; see [COMPATIBILITY.md](COMPATIBILITY.md). If you want Claude specifically now that Antigravity no longer offers it, use **opencode** (or Claude Code) - the repository and your profile stay identical.
+
 ### Python
 
 Python 3.10+ is required for the salary lookup tool. Check with:
@@ -246,6 +260,7 @@ All three paths produce the same result: fully populated profile files.
 | `07-interview-prep.md` | STAR examples from your experience |
 | `cv/main_example.tex` | Your LaTeX CV with actual details |
 | `search-queries.md` | Job search queries for `/scrape` |
+| `course-queries.md` | Free-course queries for `/courses` (SEPE nacional + CCAA), only when you asked for free courses |
 
 ### Re-running setup
 
@@ -257,7 +272,7 @@ You can update specific sections later:
 /setup --section search
 ```
 
-The `--section search` option is especially useful as your priorities evolve. It re-runs the search configuration interview and suggests role types you may not have considered based on your full profile.
+The `--section search` option is especially useful as your priorities evolve. It re-runs the search configuration interview and suggests role types you may not have considered based on your full profile. That interview also asks whether, besides jobs, you want **free/subsidised courses** searched — especially the SEPE's national ones (FUNDAE for employed workers, the CCAA employment services for scheduled editions) — and, if so, which topics, territory and modality. The answer is recorded in `CLAUDE.md`'s `### Free courses` subsection: `/scrape` then offers `/courses` as an optional follow-up, and a "no" simply keeps course search opt-in.
 
 ## 5. Optional: Set up salary benchmarking
 

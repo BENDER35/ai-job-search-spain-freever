@@ -14,6 +14,7 @@ description: >
 context: fork
 enabled: true  # set to false to keep this portal installed but have /scrape skip it
 allowed-tools: Bash(bun run .agents/skills/domestika-search/cli/src/cli.ts *)
+Query syntax: one plain term per search call; no OR operators.
 ---
 
 # Domestika Search Skill

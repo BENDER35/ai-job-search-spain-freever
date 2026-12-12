@@ -18,6 +18,7 @@ description: >-
 context: fork
 enabled: true
 allowed-tools: Bash(bun run .agents/skills/jobijoba-search/cli/src/cli.ts *)
+Query syntax: one plain term per search call; no OR operators.
 ---
 
 # Jobijoba (Spain) Search Skill

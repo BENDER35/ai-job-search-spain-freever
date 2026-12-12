@@ -19,6 +19,7 @@ description: >-
 context: fork
 enabled: true
 allowed-tools: Bash(bun run .agents/skills/michaelpage-search/cli/src/cli.ts *)
+Query syntax: one plain term per search call; no OR operators.
 ---
 
 # Michael Page (Spain) Search Skill

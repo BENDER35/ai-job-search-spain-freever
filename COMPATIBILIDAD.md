@@ -46,7 +46,7 @@ alojado con límites.
 
 | Herramienta | ¿Nivel gratuito? | Windows | macOS | Linux | ¿Detecta nuestras instrucciones automáticamente? | Cómo se maneja |
 |-------------|------------------|---------|-------|-------|--------------------------------------------------|----------------|
-| **Google Antigravity** | Gratuito (nivel Individual); Pro / Ultra de pago | ✓ | ✓ | ✓ | Sí - `AGENTS.md` y `GEMINI.md`, además de `.agents/skills/` | Abre el repositorio en el IDE orientado a agentes; el agente lee el puntero y después le pides que siga `.claude/commands/<nombre>.md` |
+| **Google Antigravity** | Gratuito (nivel Individual; **solo modelos Gemini** - Google retiró los modelos Claude a finales de 2026); Pro / Ultra de pago | ✓ | ✓ | ✓ | Sí - `AGENTS.md` y `GEMINI.md`, además de `.agents/skills/` | Abre el repositorio en el IDE orientado a agentes; el agente lee el puntero y después le pides que siga `.claude/commands/<nombre>.md` |
 | **Claude Code** | De pago - sin nivel gratuito (suscripción Pro / Max / Team o créditos de la API) | ✓ | ✓ | ✓ | Sí, de forma nativa - `CLAUDE.md`, `.claude/commands/`, `.claude/skills/` | `claude` y después `/setup`, `/scrape`, `/apply`, ... |
 | **OpenAI Codex CLI** | Freemium - la CLI es gratuita y de código abierto; el modelo requiere ChatGPT Plus/Pro o créditos de la API | ✓ | ✓ | ✓ | Sí - `AGENTS.md` | `codex`; pídele que siga `.claude/commands/<nombre>.md` |
 | **Gemini CLI** | Era gratuito (60 pet./min, 1.000/día) - **retirado el 18 jun 2026** en favor de Antigravity CLI | ✓ | ✓ | ✓ | Sí - `GEMINI.md` | `gemini` (solo instalaciones antiguas); en caso contrario, usa Antigravity |
@@ -65,8 +65,11 @@ alojado con límites.
 | **Windsurf** | Freemium - nivel gratuito; Pro ~15 $/mes | ✓ | ✓ | ✓ | Sí - `.windsurfrules` (heredado), `.windsurf/rules/` y `AGENTS.md` | Abre la carpeta |
 
 Si no necesitas Claude Code en concreto, **Google Antigravity es el punto de
-partida recomendado sin coste** para un IDE agéntico completo, y **opencode,
-Goose o Crush** son las opciones de terminal de bajo coste; consulta más abajo.
+partida recomendado sin coste** para un IDE agéntico completo con los modelos
+Gemini de Google, y **opencode** es la opción de terminal recomendada cuando
+quieres elegir tú el modelo: Claude, GPT, Gemini, OpenRouter, Ollama o cualquier
+endpoint compatible con OpenAI. Goose y Crush son las otras opciones de terminal
+de bajo coste; consulta más abajo.
 
 ## Proveedores de modelo (Ollama, OpenRouter, Qwen y similares)
 
@@ -79,7 +82,7 @@ tu propia máquina:
 | **Ollama** (local) | Servidor local, API compatible con OpenAI en `http://localhost:11434` | Sí - sin cuenta, sin clave | Ejecuta modelos de pesos abiertos (Llama, Qwen, Mistral, Gemma, Phi, DeepSeek) en tu propio hardware. Mejor para configuraciones sin conexión / a coste cero. Tabla de modelo/RAM en `busqueda_ia_bajosrecursoseconomicos.md`. |
 | **OpenRouter** | Agregador en la nube, API compatible con OpenAI | Freemium - modelos gratuitos disponibles (p. ej. `meta-llama/llama-3.3-70b-instruct:free`, `qwen/qwen3-8b:free`) | Una clave, cientos de modelos. Ideal para probar varios modelos sin cuentas separadas. |
 | **Qwen (DashScope)** | API en la nube | Freemium - cuota gratuita al registrarse | Modelos Qwen alojados de Alibaba. |
-| **Google AI Studio (Gemini)** | API en la nube | Nivel gratuito (con límite de peticiones) | Modelos Gemini; la Gemini CLI lo usa. |
+| **Google AI Studio (Gemini)** | API en la nube | Nivel gratuito (con límite de peticiones) | Modelos Gemini, también accesibles desde Google Antigravity. |
 | **Groq / Cerebras** | API en la nube | Nivel gratuito | Inferencia rápida para modelos de pesos abiertos. |
 | **GitHub Models** | API en la nube | Gratis con cuenta de GitHub | Bueno para CI/experimentación. |
 
@@ -88,11 +91,11 @@ tu propia máquina:
 - **Aider** — `aider --model ollama/qwen2.5:7b` (Ollama) o `aider --model openrouter/meta-llama/llama-3.3-70b-instruct:free`. Define `OLLAMA_API_BASE` u `OPENROUTER_API_KEY` en el entorno. Consulta `aider --list-models`.
 - **Goose** — define el proveedor en `~/.config/goose/config.yaml` (`provider: ollama`, `model: qwen2.5:7b`) o usa el proveedor OpenRouter con `OPENROUTER_API_KEY`.
 - **Qwen Code CLI** — apunta a un modelo local de Ollama con `--model ollama:qwen2.5:7b`, o a DashScope con una clave. El nivel gratuito OAuth terminó el 15 abr 2026.
-- **opencode** — elige el modelo en su TUI; Ollama y OpenRouter son proveedores soportados de serie.
+- **opencode** — funciona con **todos los modelos que expone su catálogo**: Anthropic Claude, OpenAI GPT, Google Gemini, xAI, DeepSeek, Qwen, OpenRouter, Ollama, LM Studio, vLLM y cualquier endpoint compatible con OpenAI. Elige uno con `/models`, uno para una ejecución concreta con `opencode run --model proveedor/modelo`, o define un valor por defecto en `opencode.json`. Es la forma más sencilla de seguir usando Claude ahora que Antigravity ya no lo ofrece, o de pasarte a un modelo local gratuito sin tocar nada de este repositorio.
 - **Cline / Kilo Code / Continue** — configura el proveedor como "Ollama" u "OpenRouter" en los ajustes de la extensión y proporciona la URL base / clave.
 - **Claude Code** — requiere una suscripción Claude o créditos de API (sin nivel gratuito). Usa uno de los runtimes anteriores para una configuración a coste cero.
 
-El framework en sí es agnóstico al modelo: las especificaciones canónicas de `.claude/` son Markdown plano, y las CLI de portales son TypeScript puro sin dependencia de LLM. Cualquier modelo que pueda seguir instrucciones y ejecutar comandos (o solo comandos de shell) funciona.
+El framework en sí es agnóstico al modelo: las especificaciones canónicas de `.claude/` son Markdown plano, y las CLI de portales son TypeScript puro sin dependencia de LLM. Cualquier modelo que pueda seguir instrucciones y ejecutar comandos (o solo comandos de shell) funciona. En la práctica, para los flujos `/apply` y `/rank` conviene un modelo con **llamada a herramientas** y al menos ~32k de contexto; los modelos locales muy pequeños pueden ejecutar `/scrape` y `/setup`, pero tienden a perder el hilo en los flujos largos.
 
 ## Cómo funciona el diseño de punteros finos
 
@@ -109,29 +112,50 @@ original llega a todos los runtimes a la vez.
 | Especificaciones de flujo de trabajo canónicas | [`.claude/`](.claude/) | `.claude/commands/*.md` (setup, scrape, rank, apply, outcome, interview, upskill, ...) y `.claude/skills/*/SKILL.md`. |
 | CLIs de búsqueda en portales | [`.agents/skills/`](.agents/skills/) | "Agent Skills" portables: un `SKILL.md` por portal, detectado automáticamente por `/scrape`. |
 | Archivos de puntero fino | raíz del repositorio y archivos ocultos | Indican a un runtime concreto dónde está lo anterior; **no** contienen especificaciones. |
+| Comandos nativos de opencode | [`.opencode/commands/`](.opencode/commands/) | Un puntero fino `/nombre` por flujo de trabajo; solo dice «lee la especificación canónica y ejecútala». |
 
 **Qué archivo lee cada runtime:**
 
 - **Claude Code** lee `CLAUDE.md` y el árbol `.claude/` de forma nativa.
-- **Google Antigravity** lee `AGENTS.md` y `GEMINI.md`.
-- **Codex CLI, opencode, Zed, Windsurf, Crush y Kilo Code** leen `AGENTS.md`.
-- **Gemini CLI** lee `GEMINI.md`; **Qwen Code** lee `QWEN.md`.
+- **Google Antigravity** lee `GEMINI.md` (y `AGENTS.md`); las instalaciones antiguas de **Gemini CLI** también lo leen.
+- **opencode** lee `AGENTS.md`, detecta automáticamente `.claude/skills/` y `.agents/skills/`, y convierte `.opencode/commands/<nombre>.md` en comandos `/nombre` nativos.
+- **Codex CLI, Zed, Windsurf, Crush y Kilo Code** leen `AGENTS.md`; **Qwen Code** lee `QWEN.md`.
 - **Cline** lee `.clinerules`; **Cursor** lee `.cursor/rules/*.mdc` (y `AGENTS.md`).
 - **Aider** lee `CONVENTIONS.md` cuando lo cargas; **Goose** lee `.goosehints`.
 - **GitHub Copilot** lee `.github/copilot-instructions.md` (y `AGENTS.md`).
 
-**Los comandos con barra son un artefacto de Claude Code.** `/setup`, `/scrape`,
-`/apply` y el resto se activan porque Claude Code lee
-`.claude/commands/<nombre>.md`. En **cualquier otro runtime** haces lo mismo a
-mano:
+**Los comandos con barra funcionan de forma nativa en Claude Code y en
+opencode.** `/setup`, `/apply`, `/rank` y el resto se activan porque Claude Code
+lee `.claude/commands/<nombre>.md`. opencode no lee ese directorio, así que este
+repositorio lo replica con punteros finos en `.opencode/commands/<nombre>.md`
+(además de `scrape` y `upskill`, las dos skills que se invocan como comandos);
+cada envoltorio solo dice «lee la especificación canónica y ejecútala»
+(`/courses` es un archivo de comando cuya especificación canónica es la skill
+`course-scraper`). En
+**cualquier otro runtime** haces lo mismo a mano:
 
 - Para ejecutar un flujo de trabajo, pide al agente que **ejecute el archivo de
   especificación correspondiente**, por ejemplo: *"sigue
-  `.claude/commands/scrape.md`"* o *"lee `.claude/commands/apply.md` y haz lo
+  `.claude/commands/apply.md`"* o *"lee `.claude/commands/setup.md` y haz lo
   que dice"*.
 - Para cargar una habilidad (skill), pídele que lea
   **`.claude/skills/<nombre>/SKILL.md`** (o la habilidad de portal en
-  `.agents/skills/<nombre>/SKILL.md`).
+  `.agents/skills/<nombre>/SKILL.md`). `/scrape` es la skill `job-scraper`: su
+  especificación está en `.claude/skills/job-scraper/SKILL.md`.
+
+**Los nombres de herramienta están escritos para Claude Code.** Las
+especificaciones nombran `Read`, `Glob`, `Grep`, `Edit`, `Write`, `Bash`,
+`WebFetch`, `WebSearch`, `Skill` y `Agent`. Cuando manejes la misma
+especificación desde otro runtime, tradúcelos a sus equivalentes: en
+**opencode** son `read`, `glob`, `grep`, `edit`, `write`, `bash`, `webfetch`,
+`websearch`, `skill` y `task`/`subagent` (para subagentes). Si un runtime no
+tiene herramienta de búsqueda o descarga web, usa el texto de la oferta que
+pegue el usuario o el comando `detail` de la CLI del portal. Las propias
+especificaciones incluyen notas de runtime: `/apply` y `/rank` explican qué
+hacer cuando los subagentes con nombre (`posting-fetcher`, `application-reviewer`,
+`posting-scorer`) no están instalados, y cómo sustituir la variable
+`${SCRATCHPAD}` de Claude Code por un directorio temporal. Es un ejercicio de
+nomenclatura, no una reescritura: las reglas son las mismas.
 
 Eso es toda la historia de compatibilidad: los mismos archivos, otro trabajo.
 
@@ -139,12 +163,15 @@ Eso es toda la historia de compatibilidad: los mismos archivos, otro trabajo.
 
 **Google Antigravity** es el **IDE orientado a agentes** de Google: un entorno de
 programación construido en torno a un agente autónomo más que al autocompletado.
-Tiene un **nivel Individual gratuito** (con límites de uso semanales), funciona
-en **Windows, macOS y Linux** y puede usar los modelos Gemini de Google y otros
-(Claude, GPT-OSS). Lo importante para este repositorio: **detecta
-automáticamente las reglas de `AGENTS.md` o `GEMINI.md`** y lee las habilidades
-en el formato Agent Skills de `.agents/skills/`, así que este espacio de trabajo
-funciona sin configuración por runtime.
+Tiene un **nivel Individual gratuito** (con límites de uso semanales) y funciona
+en **Windows, macOS y Linux**. Desde finales de 2026 sirve **solo los modelos
+Gemini de Google**: Google retiró los modelos Claude que ofrecía antes. Si
+quieres usar Claude, GPT o el modelo de cualquier otro proveedor, usa **opencode**
+(o otro runtime con tu propia clave) en su lugar; el repositorio es el mismo. Lo
+importante para este repositorio: Antigravity **detecta automáticamente las
+reglas de `AGENTS.md` o `GEMINI.md`** y lee las habilidades en el formato Agent
+Skills de `.agents/skills/`, así que este espacio de trabajo funciona sin
+configuración por runtime.
 
 Google además **retiró Gemini CLI el 18 de junio de 2026** y trasladó a ese
 público a **Antigravity CLI** (compatible con las construcciones de Gemini CLI).
@@ -292,11 +319,11 @@ registrarla.
   este fork.
 - **Las herramientas de agentes cambian muy rápido.** Los niveles gratuitos, los
   nombres de los archivos de instrucciones y la propia existencia de algunos
-  productos cambiaron durante 2026 (Gemini CLI retirado; Roo Code descontinuado;
-  el estado de Continue descrito como descontinuado). Los nombres de arriba son
-  las convenciones a fecha de **octubre de 2026**; si una herramienta ignora un
-  archivo de puntero, consulta su propia documentación para conocer la
-  convención vigente.
+  productos cambiaron durante 2026 (Gemini CLI retirado; Google retiró los
+  modelos Claude de Antigravity; Roo Code descontinuado; el estado de Continue
+  descrito como descontinuado). Los nombres de arriba son las convenciones a
+  fecha de **diciembre de 2026**; si una herramienta ignora un archivo de
+  puntero, consulta su propia documentación para conocer la convención vigente.
 - **Ningún runtime está garantizado.** Claude Code es el runtime de referencia
   sobre el que se prueba el framework original. Los demás runtimes leen las
   mismas especificaciones, pero su comportamiento no está cubierto por la CI de

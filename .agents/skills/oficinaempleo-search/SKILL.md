@@ -19,6 +19,7 @@ description: >-
 context: fork
 enabled: true
 allowed-tools: Bash(bun run .agents/skills/oficinaempleo-search/cli/src/cli.ts *)
+Query syntax: one plain term per search call; no OR operators.
 ---
 
 # Oficina Empleo (Spain) Search Skill

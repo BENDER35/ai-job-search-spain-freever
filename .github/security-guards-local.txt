@@ -1,0 +1,4 @@
+# Fork-local .gitignore negations for the tracked DOCX/PDF editions of the
+# low-budget AI guide. Upstream does not ship these binaries; this fork does.
+!/busqueda_ia_bajosrecursoseconomicos.pdf
+!/ai_low_budget_job_search.pdf

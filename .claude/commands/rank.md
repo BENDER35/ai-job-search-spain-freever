@@ -6,6 +6,8 @@ You are batch-scoring the jobs that `/scrape` has collected, so the user can dec
 
 Follow these steps **in order**.
 
+**Runtime note (non-Claude-Code agents).** Map the tool names to your runtime (`Read`→`read`, `Glob`→`glob`, `Grep`→`grep`, `Edit`→`edit`, `Write`→`write`, `Bash`→`bash`, `WebFetch`→`webfetch`, `WebSearch`→`websearch`, `Agent`→`task`/`subagent`). If `posting-scorer` is not installed in your runtime, dispatch a generic subagent with the full text of `.claude/agents/posting-scorer.md` as its prompt (one chunk of jobs per subagent), or score the batch yourself in chunks when the runtime has no subagents. `${SCRATCHPAD}` is supplied by Claude Code's system prompt; elsewhere create a writable temp directory once (for example `/tmp/ai-job-search-scratch` on macOS/Linux, or `%TEMP%\ai-job-search-scratch` on Windows) and substitute that literal path for every `${SCRATCHPAD}` below.
+
 ---
 
 ## Step 0: Parse Input

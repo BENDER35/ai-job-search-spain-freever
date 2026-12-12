@@ -3,89 +3,57 @@
 // We parse both with regex (the markup is shallow and stable; a full DOM parser
 // is unnecessary and node-html-parser has known nesting bugs on Infoempleo cards).
 
-export interface InfoempleoJobCard {
-  id: string
-  title: string | null
-  company: string | null
-  location: string | null
-  date: string | null
-  url: string
-}
+import { fetchWithCache, normalizeError, isRetryable } from "../../../../.claude/shared/cache";
+import { JobSearchError, createHttpError, createNotFoundError } from "../../../../.claude/shared/errors";
+import { SearchOpts, Meta, JobCard, SearchResults } from "../../../../.claude/shared/types";
 
-export interface InfoempleoJobDetail extends InfoempleoJobCard {
-  description: string | null
-  seniority: string | null
-  employmentType: string | null
-  jobFunction: string | null
-  industries: string | null
-  isActive: boolean
-}
-
+/** Main search endpoint for Infoempleo */
 export const SEARCH_URL = "https://www.infoempleo.com/ofertas-trabajo"
 export const DETAIL_URL = "https://www.infoempleo.com/ofertas"
 export const CARD_CLASS = "row infoempleo"
 
+ /** User-Agent pattern convention for this repo */
 export const UA = "Mozilla/5.0 (compatible; infoempleo-cli/1.0)"
 
-/** Fetch HTML with exponential backoff on 429/5xx. Returns "" on a 404. */
+/** Fetch HTML with exponential backoff on 429/5xx, con cache inteligente.
+ *  Usa ETag/Last-Modified para evitar re-fetchs redundantes.
+ *  Returns "" on a 404. Lanza errores normalizados que el caller puede reintentar. */
 export async function htmlFetch(url: string): Promise<string> {
   const maxRetries = 6
   let delay = 500
+
   for (let attempt = 0; attempt <= maxRetries; attempt++) {
-    const response = await fetch(url, {
-      headers: {
-        "User-Agent": UA,
-        Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-        "Accept-Language": "es-ES,es;q=0.9,en;q=0.8",
-      },
-      redirect: "follow",
-      signal: AbortSignal.timeout(15000),
-    })
-    if (response.status === 429 || response.status >= 500) {
-      if (attempt === maxRetries) {
-        throw new Error(`Request failed: ${response.status} ${response.statusText}`)
+    try {
+      // fetchWithCache maneja el fetch, cache con ETag/Last-Modified, y errores
+      const html = await fetchWithCache(url);
+
+      // Si el server respondió vacío (404 handled internamente), retornar ""
+      if (!html) {
+        return ""
       }
-      const jitter = Math.floor(Math.random() * 500)
-      await new Promise((r) => setTimeout(r, delay + jitter))
-      delay = Math.min(delay * 2, 8000)
-      continue
+
+      // Si tenemos HTML, retornarlo
+      return html;
+    } catch (error) {
+      const normalized = normalizeError(error, url);
+
+      if (isRetryable(normalized) && attempt < maxRetries) {
+        const jitter = Math.floor(Math.random() * 500);
+        await new Promise((r) => setTimeout(r, delay + jitter));
+        delay = Math.min(delay * 2, 8000);
+        continue;
+      }
+
+      // Lanzar error normalizado - el caller decide qué hacer
+      throw normalized;
     }
-    if (response.status === 404) return ""
-    if (!response.ok) {
-      throw new Error(`Request failed: ${response.status} ${response.statusText}`)
-    }
-    return response.text()
   }
-  throw new Error("Request failed after max retries")
+
+  // Si agotamos retries, lanzar error de max retries
+  throw createHttpError(0, "Max retries exceeded");
 }
 
-function decodeHtmlEntities(text: string): string {
-  return text
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/&apos;/g, "'")
-    .replace(/&#(\d+);/g, (_, dec) => {
-      const cp = parseInt(dec, 10)
-      return cp >= 0 && cp <= 0x10ffff ? String.fromCodePoint(cp) : ""
-    })
-    .replace(/&#[xX]([0-9a-fA-F]+);/g, (_, hex) => {
-      const cp = parseInt(hex, 16)
-      return cp >= 0 && cp <= 0x10ffff ? String.fromCodePoint(cp) : ""
-    })
-    .replace(/&nbsp;/g, " ")
-}
-
-function stripTags(html: string): string {
-  return html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()
-}
-
-function clean(html: string): string {
-  return decodeHtmlEntities(stripTags(html))
-}
-
+/** Parse the search results page into InfoempleoJobCard[] */
 export function parseJobCards(html: string): InfoempleoJobCard[] {
   const results: InfoempleoJobCard[] = []
   const cardRegex = /class="[^"]*oferta[^"]*"[^>]*data-id="([^"]*)"/gi
@@ -99,26 +67,26 @@ export function parseJobCards(html: string): InfoempleoJobCard[] {
     const titleMatch = cardHtml.match(/class="[^"]*title[^"]*"[^>]*>([\s\S]*?)<\/a>|<h[23][^>]*>([\s\S]*?)<\/h[23]>/i)
     if (titleMatch) {
       title = titleMatch[1] || titleMatch[2]
-      title = clean(title) || null
+      title = title.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&nbsp;/g, " ") || null
     }
     if (!title) continue
 
     let company: string | null = null
     const companyMatch = cardHtml.match(/class="[^"]*company[^"]*"[^>]*>([\s\S]*?)</i)
-    if (companyMatch) company = clean(companyMatch[1]) || null
+    if (companyMatch) company = companyMatch[1] ? companyMatch[1].replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&nbsp;/g, " ") || null : null
 
     let location: string | null = null
     const locMatch = cardHtml.match(/class="[^"]*location[^"]*"[^>]*>([\s\S]*?)</i)
-    if (locMatch) location = clean(locMatch[1]) || null
+    if (locMatch) location = locMatch[1] ? locMatch[1].replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&nbsp;/g, " ") || null : null
 
     let date: string | null = null
-    const dateMatch = cardHtml.match(/class="[^"]*date[^"]*"[^>]*>([\s\S]*?)</i)
-    if (dateMatch) date = clean(dateMatch[1]) || null
+    const dateMatch = cardHtml.match(/class="[^"]*date[^"]*"[^>]*>([\s\S]*?)</i>
+    if (dateMatch) date = dateMatch[1] ? dateMatch[1].replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&nbsp;/g, " ") || null : null
 
     const url = `https://www.infoempleo.com/ofertas/${id}`
 
     results.push({
-      id: id,
+      id: id || "(no-id)",
       title: title || "(untitled)",
       company: company || null,
       location: location || null,
@@ -132,15 +100,15 @@ export function parseJobCards(html: string): InfoempleoJobCard[] {
 
 export function parseJobDetail(html: string, offerId: string): InfoempleoJobDetail {
   const title = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i)?.[1]
-  const titleClean = title ? clean(title) : "(untitled)"
+    ?.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'") || "(untitled)"
 
   let company: string | null = null
-  const companyMatch = html.match(/class="[^"]*empresa[^"]*"[^>]*>([\s\S]*?)</i)
-  if (companyMatch) company = clean(companyMatch[1]) || null
+  const companyMatch = html.match(/class="[^"]*empresa[^"]*"[^>]*>([\s\S]*?)</i>
+  if (companyMatch) company = companyMatch[1] ? companyMatch[1].replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&nbsp;/g, " ") || null : null
 
   let location: string | null = null
-  const locMatch = html.match(/class="[^"]*ubicacion[^"]*"[^>]*>([\s\S]*?)</i)
-  if (locMatch) location = clean(locMatch[1]) || null
+  const locMatch = html.match(/class="[^"]*ubicacion[^"]*"[^>]*>([\s\S]*?)</i>
+  if (locMatch) location = locMatch[1] ? locMatch[1].replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&nbsp;/g, " ") || null : null
 
   let description: string | null = null
   const descMatch = html.match(/class="[^"]*description[^"]*"[^>]*>([\s\S]*?)<\/div>/i)
@@ -148,21 +116,28 @@ export function parseJobDetail(html: string, offerId: string): InfoempleoJobDeta
     const withBreaks = descMatch[1]
       .replace(/<\s*br\s*\/?>/gi, "\n")
       .replace(/<\/(p|div|span|li)>/gi, "\n")
-    description = clean(withBreaks).replace(/\n{3,}/g, "\n\n").trim() || null
+    description = withBreaks
+      .replace(/&amp;/g, "&")
+      .replace(/&lt;/g, "<")
+      .replace(/&gt;/g, ">")
+      .replace(/&quot;/g, '"')
+      .replace(/&#39;/g, "'")
+      .replace(/&nbsp;/g, " ")
+      .replace(/\n{3,}/g, "\n\n").trim() || null
   }
 
   return {
     id: offerId,
-    title: titleClean,
+    title: title,
     company: company || null,
     location: location || null,
     date: null,
     url: `https://www.infoempleo.com/ofertas/${offerId}`,
-    description: description || "(no description)",
+    description: description || null,
     seniority: null,
     employmentType: null,
     jobFunction: null,
     industries: null,
-    isActive: !/no longer available/i.test(html),
+    isActive: boolean,
   }
 }

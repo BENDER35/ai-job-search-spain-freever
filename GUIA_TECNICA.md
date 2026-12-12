@@ -50,9 +50,10 @@ Dos decisiones de diseño condicionan todo lo demás:
    IA. Un archivo como `.claude/commands/apply.md` es un procedimiento paso a paso que el
    agente sigue: lee los archivos de perfil, lanza subagentes, invoca los CLI de portales
    y las herramientas de Python, e inspecciona los PDF resultantes. Claude Code expone
-   estos archivos como comandos de barra (`/apply`, `/rank`, ...); **cualquier otro
-   runtime ejecuta la misma especificación pidiéndole al agente que siga el archivo**
-   (ver la [sección 10](#10-notas-de-compatibilidad-entre-plataformas-y-runtimes)).
+   estos archivos como comandos de barra (`/apply`, `/rank`, ...); opencode hace lo mismo
+   con los punteros finos de `.opencode/commands/`; **cualquier otro runtime ejecuta la
+   misma especificación pidiéndole al agente que siga el archivo** (ver la
+   [sección 10](#10-notas-de-compatibilidad-entre-plataformas-y-runtimes)).
 
 La consecuencia para quien mantiene el proyecto: **cambia la especificación y todos los
 runtimes la siguen**. No hay nada que regenerar ni ningún paso de compilación para las
@@ -706,13 +707,14 @@ cherry-pick listas para ejecutar.
 El detalle completo está en [SETUP.es.md](SETUP.es.md) y
 [COMPATIBILIDAD.md](COMPATIBILIDAD.md); los puntos relevantes para el mantenedor:
 
-**Independencia del runtime.** Los comandos de barra son un artefacto de Claude Code. En
-cualquier otro runtime ejecutas un flujo de trabajo pidiéndole al agente que siga el
-archivo de especificación, por ejemplo *«follow `.claude/commands/scrape.md`»*, y cargas
-una skill apuntando a `.claude/skills/<nombre>/SKILL.md` o
-`.agents/skills/<nombre>/SKILL.md`. Los mismos archivos, el mismo comportamiento. Los
-archivos puntero indican a cada runtime dónde están esos archivos y no contienen
-comportamiento propio.
+**Independencia del runtime.** Los comandos de barra son nativos en Claude Code, que lee
+`.claude/commands/`. opencode no lee ese directorio, así que este fork lo replica con
+punteros finos en `.opencode/commands/`; en cualquier otro runtime ejecutas un flujo de
+trabajo pidiéndole al agente que siga el archivo de especificación, por ejemplo *«follow
+`.claude/commands/apply.md`»*, y cargas una skill apuntando a
+`.claude/skills/<nombre>/SKILL.md` o `.agents/skills/<nombre>/SKILL.md`. Los mismos
+archivos, el mismo comportamiento. Los archivos puntero indican a cada runtime dónde
+están esos archivos y no contienen comportamiento propio.
 
 **Sistemas operativos.** Todo es Markdown, Python de biblioteca estándar y TypeScript sobre
 Bun. No hay ningún binario por arquitectura que compilar. Windows funciona desde

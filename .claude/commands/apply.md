@@ -4,6 +4,8 @@ You are orchestrating a two-agent job application workflow. The job posting is p
 
 Follow these steps **exactly in order**. Do not skip steps.
 
+**Runtime note (non-Claude-Code agents).** The steps below are written for Claude Code, but they are runtime-agnostic instructions, not code. Map the tool names to your runtime (`Read`→`read`, `Glob`→`glob`, `Grep`→`grep`, `Edit`→`edit`, `Write`→`write`, `Bash`→`bash`, `WebFetch`→`webfetch`, `WebSearch`→`websearch`, `Agent`→`task`/`subagent`). If the named subagents (`posting-fetcher`, `application-reviewer`) are not installed in your runtime, **do not skip the step**: dispatch a generic subagent with the full text of `.claude/agents/<name>.md` as its prompt, or, when the runtime has no subagents at all, perform that step yourself in a separate pass and apply the same output format. `${SCRATCHPAD}` is supplied by Claude Code's system prompt; on any other runtime create a writable temp directory once (for example `/tmp/ai-job-search-scratch` on macOS/Linux, or `%TEMP%\ai-job-search-scratch` on Windows) and substitute that literal path for every `${SCRATCHPAD}` below.
+
 **Standing rule — write new facts back to the profile.** If the user confirms, corrects or supplies a fact that is not already in `01-candidate-profile.md` — a metric, a project detail, a skill, a scope correction — update that file in the same turn. Do not leave it living only in the conversation or in a draft.
 
 This is not bookkeeping. A fact that exists only in chat **will be treated as unsupported by a later session and stripped from drafts as a fabrication.** Anything absent from the sources does not exist as far as future drafting is concerned, and the loss is silent — a real achievement quietly disappears from every subsequent CV.
@@ -125,7 +127,7 @@ Also read the most recent existing CV and cover letter files for concrete struct
 - Tailor the opening paragraph to the specific role and company
 - Address to a named person if available in the posting, otherwise "Dear Hiring Manager" (or equivalent in posting language)
 - Keep to approximately one page
-- Any mention of agentic coding or AI tooling must reference **Claude Code** by name
+- Any mention of agentic coding or AI tooling must name the tool the candidate actually uses, taken from the profile (`01-candidate-profile.md` / `CLAUDE.md`). Never claim a tool the profile does not mention — do not write "Claude Code" just because it is the reference runtime, and do not name opencode, Antigravity or any other tool unless the profile says the candidate uses it
 
 Write both files to disk. Keep the exact text of both drafts in working memory — you will pass them inline to the reviewer in Step 3 and revise them in Step 4 without re-reading.
 

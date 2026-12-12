@@ -17,6 +17,9 @@ Thanks for considering a contribution! This repo has a deliberate, narrow philos
 >   mirror (`README.es.md`, `SETUP.es.md`, `SECURITY.es.md`, `CONTRIBUTING.es.md`,
 >   `CHANGELOG.es.md`, `AGENTS.es.md`, `COMPATIBILIDAD.md`, `GUIA_TECNICA.md`). If you change an
 >   English document, update its mirror in the same change.
+> - **`.opencode/commands/` is a pointer tree, not a second copy.** Each file only tells opencode
+>   to read the matching `.claude/commands/<name>.md`; when a workflow is added or renamed, add or
+>   rename its wrapper too, and never restate the spec there.
 > - **Keep upstream's invariants**: zero-dependency portal CLIs, the search/detail contract, the
 >   personal-data gitignore boundary, `python3 tools/lint_skills.py`,
 >   `python3 tools/security_guards.py`, `python3 tools/check_framework_version.py` and
