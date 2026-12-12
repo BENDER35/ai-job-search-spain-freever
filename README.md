@@ -542,7 +542,7 @@ Thinking about a PR? Read [CONTRIBUTING.md](CONTRIBUTING.md) first - it explains
 
 ## License
 
-MIT
+MIT, copyright Mads Lorentzen and [ai-job-search contributors](https://github.com/ai-job-search-dev/ai-job-search/graphs/contributors). See [LICENSE](LICENSE).
 
 ## Uso en Windows
 
