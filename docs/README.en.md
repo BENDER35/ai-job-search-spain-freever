@@ -1,5 +1,7 @@
 # ai-job-search-spain-freever
 
+![Logo](logo.svg)
+
 Project **ai-job-search-spain-freever**, available for Linux, Windows, Android (APK) and Termux.
 
 - Source: https://github.com/BENDER35/ai-job-search-spain-freever
